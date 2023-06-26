@@ -67,6 +67,6 @@ However, the service key method `SetCursor` accepts only a name of the game inte
   }
 ```
 
-For the code above to work, the resource in the asset bundle must be created as a 2D texture of type `Cursor`. And the texture must allow read/write operations. It's a Unity requirement.
+For the code above to work, the resource in the asset bundle must be created as a 2D texture of type `Cursor`. The texture must allow read/write operations and don't have mipmaps. It's a Unity requirement.
 
 ![image](https://github.com/ihsoft/TimberbornMods/assets/7295777/8858de6f-e562-4e5f-a3ea-b837a8b1dedb)
