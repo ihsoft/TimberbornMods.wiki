@@ -4,6 +4,8 @@ This mod allows other mods to use their local resources in the stock game method
 
 ## Using `StatusToggle`
 
+![image](https://github.com/ihsoft/TimberbornMods/assets/7295777/e1cd3197-abd5-4a11-8c0a-7e1df91bfa09)
+
 The game can present a status icon above a gameobject. It can frequently be seen in the game, e.g. when a building is flooded or disconnected from the districts. This is controlled by the `StatusToggle` game component. This is how it's usually done in the code:
 
 ```c#
