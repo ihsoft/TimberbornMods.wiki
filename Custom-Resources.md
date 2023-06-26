@@ -1,6 +1,6 @@
 # Overview
 
-This mod allows other mods to use their local resources in the stock game methods that don't allow it naturally. Check [README](../tree/main/CustomResources/README.md) for more details.
+This mod allows other mods to use their local resources in the stock game methods that don't allow it naturally. Check [README](../tree/main/CustomResources/README.md) for the rationale of this mod.
 
 ## Using `StatusToggle`
 
