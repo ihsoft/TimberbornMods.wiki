@@ -23,12 +23,12 @@ sealed class CustomStatusBehavior : BaseComponent {
 }
 ```
 
-Originally, `CreatePriorityStatusWithFloatingIcon` accepts a sprite name that is resolved to the games fodler "Sprites/StatusIcons". Thus, you can only use the standard game icons for your custom status. However, with this mod installed, it's possibe to provide a full pat hto teh custom mod spirte as "spriteName". E.g. for the mod with asset prefix "mymod.prefix" and asset file name "MySprites", the loading of a custom sprite as status will look like this:
+Originally, `CreatePriorityStatusWithFloatingIcon` accepts a sprite name that is resolved to the games fodler "Sprites/StatusIcons". Thus, you can only use the standard game icons for your custom status. However, with this mod installed, it's possibe to provide a full path to the custom mod spirte as the "spriteName". E.g. for the mod with asset prefix "mymod.prefix" and asset file name "MySprites", the loading of a custom sprite as status will look like this:
 
 ```c#
   _statusToggle = StatusToggle.CreatePriorityStatusWithFloatingIcon(
     "mymod.prefix/MySprites/MyCustomIcon",
-    "stranded description");
+    "my status description");
 ```
 
 For the best results, make your custom icons in resolution 512x512 and enable mipmaps.
