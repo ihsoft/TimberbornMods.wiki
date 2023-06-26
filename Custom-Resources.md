@@ -4,7 +4,7 @@ This mod allows other mods to use their local resources in the stock game method
 
 ## Using `StatusToggle`
 
-The game can present a status icon above a gameobject. You can see them frequently in the game, e.g. when a building is flooded or disconnected from the districts. This is controlled by the `StatusToggle` game component. This is how it's usually done in the code:
+The game can present a status icon above a gameobject. It can frequently be seen in the game, e.g. when a building is flooded or disconnected from the districts. This is controlled by the `StatusToggle` game component. This is how it's usually done in the code:
 
 ```c#
 sealed class CustomStatusBehavior : BaseComponent {
@@ -23,7 +23,7 @@ sealed class CustomStatusBehavior : BaseComponent {
 }
 ```
 
-Originally, `CreatePriorityStatusWithFloatingIcon` accepts a sprite name that is resolved to the games folder "Sprites/StatusIcons". Thus, you can only use the standard game icons for your custom status. However, with this mod installed, it's possible to provide a full path to the custom mod sprite as the "spriteName". E.g. for the mod with asset prefix "mymod.prefix" and asset file name "MySprites", the loading of a custom sprite as status will look like this:
+However, `CreatePriorityStatusWithFloatingIcon` (and the other variants) accepts a sprite name. This name internally resolves to a resource path in the game's internal folder "Sprites/StatusIcons". Thus, only the standard game icons can be used this way. With this mod installed, it's possible to provide a mod's specific path to the status icon. E.g. for the mod with asset prefix "mymod.prefix" and asset file name "MySprites", the loading of a custom sprite as status would look like this:
 
 ```c#
   _statusToggle = StatusToggle.CreatePriorityStatusWithFloatingIcon(
@@ -31,6 +31,42 @@ Originally, `CreatePriorityStatusWithFloatingIcon` accepts a sprite name that is
     "my status description");
 ```
 
-For the best results, make your custom icons in resolution 512x512 and enable mipmaps.
+For the best results, make the custom icon resolution 512x512 and enable mipmaps.
 
 ![image](https://github.com/ihsoft/TimberbornMods/assets/7295777/f921688d-64dd-4765-a993-747de818504c)
+
+## Using `CursorService.SetCursor`
+
+The game has a service that controls the current cursor in the scene: `CursorSystem`. It's usually used like this:
+
+```c#
+
+sealed class MyBehavior : BaseComponent {
+  CursorSystem _cursorSystem;
+
+  [Inject]
+  public void InjectDependencies(CursorSystem cursorSystem) {
+    _cursorSystem = cursorSystem;
+  }
+
+  protected void ShowCustomCursor() {
+    _cursorSystem.SetCursor("CancelCursor");
+  }
+
+  protected void ResetCustomCursor() {
+    _cursorSystem.ResetCursor();
+  }
+}
+```
+
+However, the service key method `SetCursor` accepts only a name of the cursor. This name internally resolves to a resource path in the game's internal folder "UI/Cursors". Thus, only the standard cursors can be used through this system by default. With this mod installed, it's possible to provide a mod's specific path to the cursor. E.g. for the mod with asset prefix "mymod.prefix" and asset filename "MyCursors", the loading of a custom cursor would look like this:
+
+```c#
+  protected void ShowCustomCursor() {
+    _cursorSystem.SetCursor("mymod.prefix/MyCursors/CustomCancelCursor");
+  }
+```
+
+For the code above to work, the resource in the asset bundle must be created as a 2D texture of type `Cursor`. And the texture must allow read/write operations. It's a Unity requirement.
+
+TBD: add image
