@@ -59,7 +59,7 @@ sealed class MyBehavior : BaseComponent {
 }
 ```
 
-However, the service key method `SetCursor` accepts only a name of the cursor. This name internally resolves to a resource path in the game's internal folder "UI/Cursors". Thus, only the standard cursors can be used through this system by default. With this mod installed, it's possible to provide a mod's specific path to the cursor. E.g. for the mod with asset prefix "mymod.prefix" and asset filename "MyCursors", the loading of a custom cursor would look like this:
+However, the service key method `SetCursor` accepts only a name of the game internal scriptable object `CustomCursor`. It internally resolves to a resource path in the game's internal folder "UI/Cursors". Thus, only the standard cursors can be used through this system by default. With this mod installed, it's possible to provide a mod's specific path to a texture that will become a new cursor. E.g. for the mod with asset prefix "mymod.prefix" and asset filename "MyCursors", the loading of a custom cursor would look like this:
 
 ```c#
   protected void ShowCustomCursor() {
