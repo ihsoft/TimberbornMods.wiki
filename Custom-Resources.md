@@ -69,4 +69,4 @@ However, the service key method `SetCursor` accepts only a name of the cursor. T
 
 For the code above to work, the resource in the asset bundle must be created as a 2D texture of type `Cursor`. And the texture must allow read/write operations. It's a Unity requirement.
 
-TBD: add image
+![image](https://github.com/ihsoft/TimberbornMods/assets/7295777/ad5051d6-b026-4e1f-be99-7261248c34e2)
