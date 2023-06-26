@@ -31,9 +31,9 @@ However, `CreatePriorityStatusWithFloatingIcon` (and the other variants) accepts
     "my status description");
 ```
 
-For the best results, make the custom icon resolution 512x512 and enable mipmaps.
+For the best results, make the custom icon resolution 512x512 and enable mipmaps (in read/write mode).
 
-![image](https://github.com/ihsoft/TimberbornMods/assets/7295777/f921688d-64dd-4765-a993-747de818504c)
+![image](https://github.com/ihsoft/TimberbornMods/assets/7295777/9119fbc2-cc72-4af9-b438-823f84934369)
 
 ## Using `CursorService.SetCursor`
 
