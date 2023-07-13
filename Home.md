@@ -5,3 +5,4 @@ This repository contains several different mods. Some mods may have own Wiki pag
 ## Content
 
 * [Custom Resources](./Custom-Resources)
+* [Smart Power](./Smart-Power)
