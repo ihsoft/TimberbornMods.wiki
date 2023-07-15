@@ -11,6 +11,7 @@ Features overview:
 * [UI] Mechanical nodes (thafts, generators, etc) show extra information about batteries status.
 
 ![image](https://github.com/ihsoft/TimberbornMods/assets/7295777/0ebd3546-9bb4-45f2-9952-dca027ed35e4)
+![image](https://github.com/ihsoft/TimberbornMods/assets/7295777/79715868-4c0d-4bfb-833b-06481e9ae7d9)
 
 ## Automatic engines start/stop
 
