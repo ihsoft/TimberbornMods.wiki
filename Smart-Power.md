@@ -23,7 +23,9 @@ Checkout [this video](https://www.youtube.com/watch?v=QkpdcSCoNKA) to see how it
 
 To make the power balancing logic more efficient, the engines now charge batteries only up to 90% of the capacity of the least discharged battery. If there is at least one battery below 90% in the network, then all the available engines will be running to have it charged ASAP. However, once all batteries are above 90%, the smart logic kicks in and only the engines that cover the network demand will be running. Such approach allows efficiently capturing the excess power in the network.
 
-A single engine can give either 400hp or 0hp, and the smart logic ensures there is no power shortage. So, if the demand is 100hp, then there will be one engine running and the excess power will be 300hp. This power will get captured by the batteries. Another source of the excess power could be the water wheels.
+As an example: a single engine can give either 400hp or 0hp, and the smart logic ensures there is no power shortage. So, if the demand is 100hp, then there will be one engine running and the excess power will be 300hp. This power will get captured by the batteries. Another source of the excess power could be the water wheels.
+
+On the bright side, it's now possible to see the battery charging state! Check it out [here](#ui-sugar-batteries-charge-stat).
 
 ## Idle charging stations
 
