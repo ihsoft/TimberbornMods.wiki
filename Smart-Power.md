@@ -37,7 +37,7 @@ In the vanilla game, the attractions are consuming power 24h a day once connecte
 
 This logic applies to all attractions, both the stock game ones (mud bath, carousel) and the ones created in mods (like Ferris Wheel).
 
-TBD - add image
+![image](https://github.com/ihsoft/TimberbornMods/assets/7295777/cb33c05e-9502-4646-add2-f95f4437122d)
 
 ## Power saving mode in manufactures
 
