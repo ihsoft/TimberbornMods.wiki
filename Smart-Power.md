@@ -55,6 +55,6 @@ The building in the saving mode gets a special icon in the right panel, and a ba
 
 ## UI sugar: Batteries charge stat
 
-The vanically game doesn't let checking the total capacity and charge of the batteries in the network. SmartPower adds extra information to the network status section that shows the total capacity/charge of the batteries, as well as the current in/out flow and the expected life/charge time.
+The vanilla game doesn't let checking the total capacity and charge of the batteries in the network. SmartPower adds extra information to the network status section that shows the total capacity/charge of the batteries, as well as the current in/out flow and the expected life/charge time.
 
 ![image](https://github.com/ihsoft/TimberbornMods/assets/7295777/f50cdb95-e69c-44c5-b685-30386018f02f)
