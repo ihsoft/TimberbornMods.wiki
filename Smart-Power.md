@@ -51,3 +51,9 @@ The following cases are currently recognized and turn the building into the powe
 The building in the saving mode gets a special icon in the right panel, and a badge that describes the condition will be added below the power consumption stat.
 
 TBD - add images
+
+## UI sugar: Batteries charge stat
+
+The vanically game doesn't let checking the total capacity and charge of the batteries in the network. SmartPower adds extra information to the network status section that shows the total capacity/charge of the batteries, as well as the current in/out flow.
+
+TBD - add images
