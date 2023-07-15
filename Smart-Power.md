@@ -45,9 +45,9 @@ In the vanilla game, if a building needs power to make products, then it always 
 
 The following cases are currently recognized and turn the building into the power saving mode:
 * _No workers at workplace_. Triggers when an assigned worker during the working hours has left the building for any need. E.g. the worker may be delivering the required ingredients or moving out the product.
-* _Missing ingerdients_. Triggers if there is no enough ingredients to start the production.
+* _Missing ingerdients_. Triggers if there is not enough ingredients to start the production.
 * _Fuel has ran out_. Triggers if the recipe requires fuel, and there is not enough fuel in the reserve.
-* _Too much products_. Triggers when there is no more space in the inventory for teh products.
+* _Too much products_. Triggers when there is no more space in the inventory for the products.
 
 The building in the saving mode gets a special icon in the right panel, and a badge that describes the condition will be added below the power consumption stat.
 
