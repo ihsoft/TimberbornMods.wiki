@@ -10,7 +10,7 @@ Features overview:
 * All powered manufactures go into power saving mode if they cannot make product. In the power saving mode the consumption is only 10% of the nominal building power.
 * [UI] Mechanical nodes (thafts, generators, etc) show extra information about batteries status.
 
-TBD - main image
+![image](https://github.com/ihsoft/TimberbornMods/assets/7295777/0ebd3546-9bb4-45f2-9952-dca027ed35e4)
 
 ## Automatic engines start/stop
 
