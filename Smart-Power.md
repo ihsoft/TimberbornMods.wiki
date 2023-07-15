@@ -29,7 +29,7 @@ A single engine can give either 400hp or 0hp, and the smart logic ensures there 
 
 In the vanilla game, the chargers always take 50hp of power, even if they are not used. It significantly impacts the ability to plan bots network. With SmartPower, the charges will only be taking power when they are actually charging a bot. Thus, it's now possible to build the chargers "just in case". Regardless to how many of them were built, they will take as much power as needed to charge the bots and not more.
 
-TBD - add image
+![image](https://github.com/ihsoft/TimberbornMods/assets/7295777/279d1f65-cc21-484b-a3b2-a0d7025ace02)
 
 ## Idle powered attractions
 
@@ -51,10 +51,10 @@ The following cases are currently recognized and turn the building into the powe
 
 The building in the saving mode gets a special icon in the right panel, and a badge that describes the condition will be added below the power consumption stat.
 
-TBD - add images
+![image](https://github.com/ihsoft/TimberbornMods/assets/7295777/e4db4855-d18d-429a-b92c-d167f90ffa3c)
 
 ## UI sugar: Batteries charge stat
 
-The vanically game doesn't let checking the total capacity and charge of the batteries in the network. SmartPower adds extra information to the network status section that shows the total capacity/charge of the batteries, as well as the current in/out flow.
+The vanically game doesn't let checking the total capacity and charge of the batteries in the network. SmartPower adds extra information to the network status section that shows the total capacity/charge of the batteries, as well as the current in/out flow and the expected life/charge time.
 
-TBD - add images
+![image](https://github.com/ihsoft/TimberbornMods/assets/7295777/f50cdb95-e69c-44c5-b685-30386018f02f)
