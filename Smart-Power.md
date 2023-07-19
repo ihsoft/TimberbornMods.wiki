@@ -4,7 +4,7 @@ This mod modifies some power generating and consuming buildings to optimize powe
 
 Features overview:
 * Ironteeth Engines load automatically go up and down to minimize the wood consumption while providing enough power supply.
-* Engines will charge batteries in a specified range for 10%/35% up to 65%/90% of the charge. The exact setting can be defined per engine.
+* Engines will charge batteries in a specified range from 10%/35% up to 65%/90% of the charge. The exact setting can be defined per engine.
 * Irontheeth charging station consumes power only when charging a bot. In the idle state it's not taking power.
 * All powered attractions work and consume power only if there is at least one attendee. Unoccupied attractions don't take power.
 * All powered manufactures go into power saving mode if they cannot make product. In the power saving mode the consumption is only 10% of the nominal building power.
@@ -31,11 +31,11 @@ There are two ways to solve this problem:
 
 ## Battery charging
 
-To make the power balancing logic more efficient, the engines now charge batteries only up to 90% of the capacity of the least discharged battery. If there is at least one battery below 90% in the network, then all the available engines will be running to have it charged ASAP. However, once all batteries are above 90%, the smart logic kicks in and only the engines that cover the network demand will be running. Such approach allows efficiently capturing the excess power in the network.
+To make the power balancing logic more efficient, the engines now charge batteries in a more sophisticated way. Instead of doing it constantly, they charge the batteries until the total charge reaches the maximum threshold. After this point, the engines stop and let the batteries to cover the demand. When the total charge drops below minimum threshold, the engines start and begin charging the batteries again. This charge/discharge process repeats endlessly. It ensures that the wood is spent the most efficient way and nothing is burnt for nothing.
 
-As an example: a single engine can give either 400hp or 0hp, and the smart logic ensures there is no power shortage. So, if the demand is 100hp, then there will be one engine running and the excess power will be 300hp. This power will get captured by the batteries. Another source of the excess power could be the water wheels.
+The minimum/maximum charge levels can be setup on per engine basis. The default settings: minimum level 65% and maximum level 90%. This setting is good when only the engines power the network as they keep the batteries at the high charged level (90% max). However, if there are other sources of power in the network (like water wheels), then it makes sense to lower the charging range to capture more of the "free" power. E.g. with the setting 10%/35%, the engines will ensure that the batteries will never go below 15%, but at the same time will not waste wood charging it too high. Once the batteries are charged to 35%, the engines will stop and let the other sources to fill the rest 65% of the capacity.
 
-On the bright side, it's now possible to see the battery charging state! Check it out [here](#ui-sugar-batteries-charge-stat).
+![image](https://github.com/ihsoft/TimberbornMods/assets/7295777/d6f53ae8-a0b2-41cd-9912-d98d2824e5da)
 
 ## Idle charging stations
 
