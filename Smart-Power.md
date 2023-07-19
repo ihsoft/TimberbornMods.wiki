@@ -15,9 +15,19 @@ Features overview:
 
 ## Automatic engines start/stop
 
-In the vanilla game, the engines stop only if the is no power demand in the network. If there is at least one consumer, then all the engines will be working, regardless to the real power demand. `SmartPower` improves this logic. Now, all unnecessary engines will stop burning wood and producing power. However, they will not turn off, i.e. they will still be requiring a worker. In case of demand goes up, some of stopped engines will start to cover the increase. If the demand raises at a big spike, then it's possible to get a shortage for a second or two. This can be resolved by adding batteries. Even one battery will be able to cover such spikes.
+In the vanilla game, the engines stop only if the is no power demand in the network. If there is at least one consumer, then all the engines will be working, regardless to the real power demand. `SmartPower` improves this logic. Now, all unnecessary engines will stop burning wood and producing power. However, they will not turn off, i.e. they will still be requiring a worker. In case of demand goes up, some of the stopped engines will start to cover the increase. If the demand raises at a big spike, then it's possible to get a shortage for a second or two. This can be resolved by adding batteries. Even one battery will be able to cover such spikes.
 
-Checkout [this video](https://www.youtube.com/watch?v=QkpdcSCoNKA) to see how it works.
+Checkout [this video](https://www.youtube.com/watch?v=QkpdcSCoNKA) to see how it works (old demo, no new control features).
+
+### Edge case: no active consumers in the network
+
+There is a trick, though. The smart logic creates an edge case: if all the consumers in the network are idle and don't create a demand, then all engines will stop. In this case, the game will assume the network is not powered, and all the connected buildings will be assumed to be unpowered too. And if the building is unpowered, then it will never be attended by a worker and never will start consuming power. Thus, the engines will never start. Dead end? No!
+
+There are two ways to solve this problem:
+1. Add a battery to the network. As well as the battery has even a small charge, the network will be assumed powered. And when any demand appear, the engines will start and cover it. As well as they will charge the battery.
+2. In the early game, when making battery is too expensive, some of the engines can be set into mode "always on". It's enough to have just one such engine per network, but you can set multiple to optimize power generation in your specific case.
+
+![image](https://github.com/ihsoft/TimberbornMods/assets/7295777/2010707a-c2a2-450d-91e9-1733c829a323)
 
 ## Battery charging
 
