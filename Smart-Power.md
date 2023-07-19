@@ -1,11 +1,11 @@
 # Overview
 
-This mod modifies some power generating and consuming buildings to optimize power usage. It also adds some UI surgar to the existing components.
+This mod modifies some power generating and consuming buildings to optimize power usage. It also adds some UI sugar to the existing components.
 
 Features overview:
 * Ironteeth Engines load automatically go up and down to minimize the wood consumption while providing enough power supply.
-* Engines only charge batteries up to 90% of the least discharged battery. After that, the engines start saving the wood.
-* Irontheeth charging station consumes power only when charging a bot. In teh idle state it's not taking power.
+* Engines will charge batteries in a specified range for 10%/35% up to 65%/90% of the charge. The exact setting can be defined per engine.
+* Irontheeth charging station consumes power only when charging a bot. In the idle state it's not taking power.
 * All powered attractions work and consume power only if there is at least one attendee. Unoccupied attractions don't take power.
 * All powered manufactures go into power saving mode if they cannot make product. In the power saving mode the consumption is only 10% of the nominal building power.
 * [UI] Mechanical nodes (thafts, generators, etc) show extra information about batteries status.
