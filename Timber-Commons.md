@@ -6,7 +6,7 @@ This mod allows other mods to create custom buildings that add, drop or move wat
 
 A universal utility class that injects itself into the game's water simulation layer and runs custom water moving logic inside the main physics thread.
 
-The custom behavior is described via [`WaterMover`](https://github.com/ihsoft/TimberbornMods/blob/main/TimberCommons/WaterService/DirectWaterServiceAccessor.cs). Add an instance to the [`DirectWaterServiceAccessor`] and the logic will start affecting the water flow. Read more info in the relevant xml docs.
+The custom behavior is described via [`WaterMover`](https://github.com/ihsoft/TimberbornMods/blob/main/TimberCommons/WaterService/DirectWaterServiceAccessor.cs). Add an instance to the `DirectWaterServiceAccessor` and the logic will start affecting the water flow. Read more info in the relevant xml docs.
 
 The mover can be setup in three modes:
 
