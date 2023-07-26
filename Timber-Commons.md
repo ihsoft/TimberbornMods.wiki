@@ -28,8 +28,8 @@ A Unity component that can be used to build a building prefab for one way water 
 * _Water flow per second_. Maximum allowed flow of moving water in "cubic metres per second" units.
 * _Can change flow in game_. If set to _true_ and the UI panel is allowed, the players can select the valve and adjust the flow rate during the game.
 * _Minimum in game flow_. If flow rate is allowed to be changed in game, then this value specifies the lower boundary. The upper boundary will be "Water flow per second".
-* _Minimum water level at intake_. Relative water depth below which the water must not be taken. The level is measured relative to the building's base Z. Th value will be disregarded if its zero or negative. _See notes below_.
-* _Maximum water level at outtake_. Relative water depth above which the water must not be dumped.  The level is measured relative to the building's base Z. Th value will be disregarded if its zero or negative. _See notes below_.
+* _Minimum water level at intake_. Relative water depth below which the water must not be taken. The level is measured relative to the building's base Z. The value will be disregarded if its zero or negative. _See notes below_.
+* _Maximum water level at outtake_. Relative water depth above which the water must not be dumped.  The level is measured relative to the building's base Z. The value will be disregarded if its zero or negative. _See notes below_.
 * _Allow disabling output level check_. If set to _true_, then players will be able to disable output level check during the game via UI panel.
 
 _NOTES_. If both the minimum and maximum levels are not provided, then the valve will completely ignore its Z position and will only work with the absolute water heights on the 2D water map. This may be handy in some cases, but for a regular valve is unlikely a desirable behavior. If you don't want this behavior, but also don't want to define any input/output limits, just set the minimum level to a value close to zero, but not zero (like `0.0001`).
