@@ -16,7 +16,7 @@ The mover can be setup in three modes:
 
 See example of the usage in the [`WaterVlave`](https://github.com/ihsoft/TimberbornMods/blob/main/TimberCommons/WaterValveComponent/WaterValve.cs) component that implements a configurable one way water valve.
 
-## Watervalve
+## Water valve
 
 A Unity component that can be used to build a building prefab for one way water pump. This wale only moves water if the water level at the output is lower than the level at the output. Extra limits can be specified.
 
