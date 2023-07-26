@@ -18,7 +18,7 @@ See example of the usage in the [`WaterVlave`](https://github.com/ihsoft/Timberb
 
 ## Water valve
 
-A Unity component that can be used to build a building prefab for one way water pump. This wale only moves water if the water level at the output is lower than the level at the output. Extra limits can be specified.
+A Unity component that can be used to build a building prefab for one way water valve. This valve only moves water if the water level at the output is lower than the level at the input. Extra limits can be specified.
 
 ![image](https://github.com/ihsoft/TimberbornMods/assets/7295777/51f88eef-7234-4c10-845c-f3aafdd6a9b3)
 
