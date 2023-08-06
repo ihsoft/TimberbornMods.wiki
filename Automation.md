@@ -10,6 +10,8 @@ To keep the UI simple, a selection tool is implemented that applies a set of rul
 
 Template that automatically detonates a dynamite and places a new one at the same place. It can be handy when doing massive terraforming.
 
+![image](https://github.com/ihsoft/TimberbornMods/assets/7295777/943b3792-1cc0-4ac2-9ffc-e2b4ba90373d)
+
 ### Pause/resume buildings based on the current weather season
 
 It's especially useful for the water pumps.
