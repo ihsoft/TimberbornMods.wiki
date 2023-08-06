@@ -16,7 +16,7 @@ Template that automatically detonates a dynamite and places a new one at the sam
 
 ### Pause/resume buildings based on the current weather season
 
-![image](https://github.com/ihsoft/TimberbornMods/assets/7295777/5b26fec0-f97e-4109-8951-113ce8ec381f)
+![image](https://github.com/ihsoft/TimberbornMods/assets/7295777/9b594041-24fa-47d3-9791-691ce5dc20b6)
 
 It's especially useful for the water pumps.
 
