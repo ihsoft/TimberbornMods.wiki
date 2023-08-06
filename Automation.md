@@ -24,7 +24,7 @@ It's especially useful for the water pumps.
 
 ### Set floodgate heights based on the current weather season
 
-![image](https://github.com/ihsoft/TimberbornMods/assets/7295777/5b26fec0-f97e-4109-8951-113ce8ec381f)
+![image](https://github.com/ihsoft/TimberbornMods/assets/7295777/1f4e845f-19df-4b02-abad-02fb09b80be4)
 
 Any height can be configured, but the current templates set only covers the basic cases.
 
