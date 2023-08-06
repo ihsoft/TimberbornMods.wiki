@@ -14,6 +14,8 @@ Template that automatically detonates a dynamite and places a new one at the sam
 
 It's especially useful for the water pumps.
 
+![image](https://github.com/ihsoft/TimberbornMods/assets/7295777/6c6f1d47-f4b1-4968-85e6-0f504227379d)
+
 ### Set floodgate heights based on the current weather season
 
 Any height can be configured, but the current templates set only covers the basic cases.
