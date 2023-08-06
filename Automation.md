@@ -22,7 +22,7 @@ It's especially useful for the water pumps.
 
 Any height can be configured, but the current templates set only covers the basic cases.
 
-![image](https://github.com/ihsoft/TimberbornMods/assets/7295777/1c17627c-aee4-44a7-afba-54ae6a02cfae)
+![image](https://github.com/ihsoft/TimberbornMods/assets/7295777/5407cd42-dec2-4424-8e00-86bd52a8934d)
 
 ### Storage emptying
 
