@@ -2,7 +2,11 @@
 
 This mod allows assigning a set of rules on the buildings and objects. The rules execute logic "If This Then That" (a.k.a. IFTTT). Each rule has a condition to check and an action to execute if the condition evaluates to "true". The automation engine allows creating any conditions and any actions. The system can easily be extended with extra conditions and actions as needed.
 
-To keep the UI simple, a selection tool is implemented that applies a set of rules (a template) on the selected objects. It keeps UI simple, but limits the available options. However, you can adjust the templates or create your own variants via the ToolSpecification files.
+To keep the UI simple, a selection tool is implemented that applies a set of rules (a template) on the selected objects. It keeps UI simple, but limits the available options. However, you can adjust the templates or create your own variants via the `ToolSpecification` files.
+
+![image](https://github.com/ihsoft/TimberbornMods/assets/7295777/605bab0d-19d3-4780-b073-799fa4169b27)
+![image](https://github.com/ihsoft/TimberbornMods/assets/7295777/5b26fec0-f97e-4109-8951-113ce8ec381f)
+![image](https://github.com/ihsoft/TimberbornMods/assets/7295777/3f5050e4-1ea0-4ab9-9aa1-b3037a751d1d)
 
 ## Currently supported rules
 
