@@ -56,7 +56,7 @@ This logic applies to all attractions, both the stock game ones (mud bath, carou
 In the vanilla game, if a building needs power to make products, then it always consumes it at the highest level. The are only few cases when such building doesn't take power: no worker assigned and worker is off the working hours. However, there are many more cases when the building is actually does nothing, but the power is still consumed. `SmartPower` covers this gap. If the building cannot make product, then it's brought to the _power saving mode_. In this mode it consumes only 10% of the nominal power. E.g. if _Smelter_ cannot make metal blocks, then it consumes only 20hp instead of the full 200hp.
 
 The following cases are currently recognized and turn the building into the power saving mode:
-* _No workers at workplace_. Triggers when an assigned worker during the working hours has left the building for any need. E.g. the worker may be delivering the required ingredients or moving out the product.
+* _No workers at workplace_. Triggers when an assigned worker has left the building during the working hours for any need. E.g. the worker may be delivering the required ingredients or moving out the product.
 * _Missing ingerdients_. Triggers if there is not enough ingredients to start the production.
 * _Fuel has ran out_. Triggers if the recipe requires fuel, and there is not enough fuel in the reserve.
 * _Too much products_. Triggers when there is no more space in the inventory for the products.
