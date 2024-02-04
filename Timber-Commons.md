@@ -33,3 +33,7 @@ A Unity component that can be used to build a building prefab for one way water 
 * _Allow disabling output level check_. If set to _true_, then players will be able to disable output level check during the game via UI panel.
 
 _NOTES_. If both the minimum and maximum levels are not provided, then the valve will completely ignore its Z position and will only work with the absolute water heights on the 2D water map. This may be handy in some cases, but for a regular valve is unlikely a desirable behavior. If you don't want this behavior, but also don't want to define any input/output limits, just set the minimum level to a value close to zero, but not zero (like `0.0001`).
+
+## Irrigation towers
+
+This content is coming soon...
