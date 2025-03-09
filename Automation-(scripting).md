@@ -15,10 +15,10 @@ TBD: give a screenshot here.
 
 # Script Syntax  
 
-The script follows the [Lisp syntax convention](https://en.wikipedia.org/wiki/Lisp_(programming_language)). Both the condition and action are **operators**:  
+The script follows the [Lisp syntax convention](https://en.wikipedia.org/wiki/Lisp_(programming_language)). Both the condition and action are **operators**:
 
-- The **condition** must be a **logical operator**.  
-- The **action** must be an operator `act`.  
+- The **condition** must be a **logical operator**.
+- The **action** must be an operator `act`.
 
 # Operators
 
