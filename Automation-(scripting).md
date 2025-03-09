@@ -22,27 +22,27 @@ The script follows the [Lisp syntax convention](https://en.wikipedia.org/wiki/Li
 
 # Operators
 
-Operator is recorded as `(<OpratorName> arg1 arg2 ...)`. It depends on the specific operator how many arguments it has. There are also restrictions to what values can the arguments have. Sometimes, another operator can be a value, but in the other cases a constant value may be required. Checkout the guide below to learn which operator needs what.
+Operator is recorded as `(<OperatorName> arg1 arg2 ...)`. It depends on the specific operator how many arguments it has. There are also restrictions to what values can the arguments have. Sometimes, another operator can be a value, but in the other cases a constant value may be required. Checkout the guide below to learn which operator needs what.
 
 The arguments can be:
-* __A strings constant__. They must be quoated with single quote sumbol. E.g. 'MapleSyrup'.
-* __A Number__. All numbers in the scripts are _real numbers_, written with a 2-digits fixed precision. That is, the value `1.50` will be recorded as `150`. And value `1.555` cannot be written in the script, you has to round it up to the last two digits - `1.56`. Examples:
-  * `100` in the script means `1`.
-  * `123` in the script means `1.23`.
-  * `1230` in the script means `12.34`.
+* __A strings constant__. They must be quoted with single quote sumbol. E.g. `'MapleSyrup'`.
+* __A number__. All numbers in the scripts are _real numbers_, written with a 2-digits fixed precision. That is, the value `1.50` will be recorded as `150`. And value `1.555` cannot be written in the script, you has to round it up to the last two digits - `1.56`. Examples:
+  * Script value `100` means `1` in the game.
+  * Script value `123` means `1.23` in the game.
+  * Script value `1230` means `12.34` in the game.
 * __A signal__. Signal provides either a string or a numeric value. You can use it everywhere unless it's declared the constant is required.
 
 ## Condition operators
 
-This is a set of operators that are made for the condition checking. The condition must always be a __binary__ operator. However, any binary operartor can accept __logical__ operators as the second argument.
+This is a set of operators that are made for the condition checking. The condition must always be a __logical__ operator.
 
 ### Binary operators
 
-As the name assumes, there are always exactly _two_ arguments. The first argument is always a signal, and the second can be eitehr a constant or a signal.
+As the name assumes, there are always exactly _two_ arguments. The first argument is always __a signal__, and the second can be either a constant or a signal.
 
 Examples:
 - `(eq (sig Wather.Season) 'drought')` - a correct condition that will evaluate to `true` when the weather season changes to Drought.
-- `(eq 'drought' (sig Wather.Season))` - an __error__! The left argument must be a signal.
+- `(eq 'drought' (sig Wather.Season))` - an __error__! The first argument must be a signal.
 - `(eq (sig Wather.Season) (sig Wather.Season))` - an absurd example that always evalautes to `true`, but it illustrates that the right value is not required to be a constant.
 
 The available binary operators are:
@@ -58,7 +58,7 @@ Note that for the string value type, only `eq` and `ne` make sense. The parser w
 
 ### Logical operators
 
-Only two are supported: `and` and `or`. These operators can accept any number of arguments, but not less than two. Every argument is required to be a __binary operator__.
+Only two are supported: `and` and `or`. These operators can accept any number of arguments, but not less than two. Every argument is required to be a __logical operator__.
 
 - `(and arg1 arg2 ...)`
 - `(or arg1 arg2 ...)`
@@ -70,12 +70,12 @@ Examples:
 
 ## Signals
 
-Signal operator are written as: `(sig <NameOfTheSignal> arg1 arg2 ...)`. At thios point, there are no signals that accept arguments, but they can be added later.
+Signal operator are written as: `(sig <NameOfTheSignal> arg1 arg2 ...)`. At this point, there are no signals that accept arguments, but they can be added later.
 
-* `Weather.Season` - returns the current wather season as a string. The possible values are: "drought", "badtide", and "temperate".
-* `Inventory.InputGood.<good_id>` - returns the good amount stored as the buildings inventory input.
-* `Inventory.OutputGood.<good_id>` - returns the good amount stored as the buildings inventory output (the product, if it's a workshop). In the stockpiles, all goods are terated as "output".
-* `District.Bots` - returns the number of bots in the district to which the building is connected. If the buildig is not connected to any district, then thenr the result is `0`.
+* `Weather.Season` - returns the current weather season as a string. The possible values are: "drought", "badtide", and "temperate".
+* `Inventory.InputGood.<good_id>` - returns the good amount stored as the buildings inventory input. The `good_id` part specifies which good is being checked.
+* `Inventory.OutputGood.<good_id>` - returns the good amount stored as the buildings inventory output (the product, if it's a workshop). In the stockpiles, all goods are checked for "output".
+* `District.Bots` - returns the number of bots in the district to which the building is connected. If the buildig is not connected to any district, then then the result is `0`.
 * `District.Beavers` - returns the number of beavers, adaults and kittens, in the district to which the building is connected. If the buildig is not connected to any district, then then the result is `0`.
 
 Usage examples:
@@ -84,11 +84,11 @@ Usage examples:
 
 ## Action
 
-Action operator does the actual effect on the building. It's syntax: `(act <nameOfTheAction> arg1 arg2 ...)`. Some actions have arguments, and some don't. The action argument can be a constant or a signal.
+Action operator does the actual effect on the building. It's syntax: `(act <NameOfTheAction> arg1 arg2 ...)`. Some actions have arguments, and some don't. The action argument can be a constant or a signal.
 
 Examples:
-- `(act SetHeight 100)`. Sets floodgate height to `1` (read above to learn why `100` turns into `1`).
-- `(act SetHeight (sig Signals.MyCustomSignal))`. Sets floodgate height to the current value of the custom signal `MyCustomSignal`
-  - Custom signals are not implemented as of 3/9/2025. It's a future feature.
+- `(act Floodgate.SetHeight 100)`. Sets floodgate height to `1` (read above to learn why `100` turns into `1`).
+- `(act Floodgate.SetHeight (sig Signals.MyCustomSignal))`. Sets floodgate height to the current value of the custom signal `MyCustomSignal`
+  - _Custom signals are not implemented as of 3/9/2025. It's a future feature._
 
 __WARNING__. If you use a signal value as an argument, keep in mind that the action is bond to the __condition__. If the condition didn't trigger, the action will not execute. That's being said, if you use a signal as a value to the action and need the action re-executed on the signal change, this signal must aslo be a part of the condition of the rule.
