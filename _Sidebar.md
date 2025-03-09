@@ -1,2 +1,2 @@
-| [en-US](https://github.com/ihsoft/TimberbornMods/wiki/Home) | [en-US](https://github.com/ihsoft/TimberbornMods/wiki/Home-re-RU) |
+| [en-US](https://github.com/ihsoft/TimberbornMods/wiki/Home) | [ru-RU](https://github.com/ihsoft/TimberbornMods/wiki/Home-ru-RU) |
 | --- | --- |
