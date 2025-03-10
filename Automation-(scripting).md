@@ -86,7 +86,9 @@ Usage examples:
 
 Action operator does the actual effect on the building. It's syntax: `(act <NameOfTheAction> arg1 arg2 ...)`. Some actions have arguments, and some don't. The action argument can be a constant or a signal.
 
-Examples:
+- `Debug.Log`. Accepts exactly only string argument. It will be writen to the game's logs. E.g. `(act Debug.Log 'Hello!)`.
+
+Usage examples:
 - `(act Floodgate.SetHeight 100)`. Sets floodgate height to `1` (read above to learn why `100` turns into `1`).
 - `(act Floodgate.SetHeight (sig Signals.MyCustomSignal))`. Sets floodgate height to the current value of the custom signal `MyCustomSignal`
   - _Custom signals are not implemented as of 3/9/2025. It's a future feature._
