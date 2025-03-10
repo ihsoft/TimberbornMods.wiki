@@ -86,7 +86,7 @@ Usage examples:
 
 Action operator does the actual effect on the building. It's syntax: `(act <NameOfTheAction> arg1 arg2 ...)`. Some actions have arguments, and some don't. The action argument can be a constant or a signal.
 
-- `Debug.Log`. Accepts exactly only string argument. It will be written to the game's logs. E.g. `(act Debug.Log 'Hello!')`.
+- `Debug.Log`. Accepts exactly only _value_ argument. It will be written to the game's logs. E.g. `(act Debug.Log 'Hello!')`.
 - TBD: More actions to come.
 
 Usage examples:
