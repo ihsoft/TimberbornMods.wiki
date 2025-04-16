@@ -100,10 +100,13 @@ Usage examples:
 
 ## Actions
 
-Action operator does the actual effect on the building. It's syntax: `(act <NameOfTheAction> arg1 arg2 ...)`. Some actions have arguments, and some don't. The action argument can be a constant or a signal.
+Action operator does the actual effect on the building. It's syntax: `(act <NameOfTheAction> arg1 arg2 ...)`. Some actions have arguments, and some don't. The action argument can be a constant or a signal. If the building doesn't have a relevant component(s), the parsing error is raised.
 
 - `Debug.Log`. Accepts exactly only _value_ argument. It will be written to the game's logs. E.g. `(act Debug.Log 'Hello!')`.
-- TBD: More actions to come.
+- `Pausable.Pause` / `Pausable.Unpause`. Doesn't accept arguments. Pauses or resumes the building.
+- `Inventory.StartEmptying` / `Inventory.StopEmptying`. Enables or disables "emptying" mode on the storage. In the game, this mode is intended to be used on the stockpiles only. However, many other buildings have it, and the mode can be activated on them.
+  * _Be careful!_ This mode instructs the workers to remove __all__ goods from the building, even if they are ingredients of a workshop recipe.
+- `Floodgate.SetHeight`. Sets the floodgate to the specified value. The game properly handles the boundaries (negative values and a too large height value), but the Automation mod shows the values "as-is" in the rules descriptions. If you don't want to see awkward text in the UI, consider using min/max functions to limit the value.
 
 Usage examples:
 - `(act Floodgate.SetHeight 100)`. Sets floodgate height to `1` (read above to learn why `100` turns into `1`).
