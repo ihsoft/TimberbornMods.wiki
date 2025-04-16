@@ -112,3 +112,25 @@ Usage examples:
   - _Custom signals are not implemented as of 3/9/2025. It's a future feature._
 
 __WARNING__. If you use a signal value as an argument, keep in mind that the action is bond to the __condition__. If the condition didn't trigger, the action will not execute. That's being said, if you use a signal as a value to the action and need the action re-executed on the signal change, this signal must aslo be a part of the condition of the rule.
+
+## Access operators
+
+These operators get data from the actual game components, assigned to the building. They are for advanced scripting, so you need to know what you're doing and which property of the game component means what. The component must exist at the building, or else a parsing error will rise.
+
+- `(getnum ComponentName.PropertyName)`. Returns a numeric value of the property. Supported types: integer, float, and boolean. In the case of boolean, `true` is `100` value, and `false` is `0`.
+- `(getstr ComponentName.PropertyName)`. Returns a property of type string. If the property has a different type, then error is raised.
+
+The both operators have an extended meaning and calling syntax to access collections:
+
+- `(getnum ComponentName.ListPropertyName)` returns the number of elements in the collection.
+- `(getnum ComponentName.ListPropertyName 2)` returns the 3rd element of the collection (zero based indexes). If there are not enough elements, then error is raised.
+
+Note that in difference to signals, the conditions will not be notified if the property value changed.
+
+# Preprocessor
+
+The scripts can have statements that will be executed during parsing. The result of preprocessor statements will substitute the statement text. Then, the resulting expression will be parsed as usual. This semantics only makes sense in templates - the preprocessor statements are executed when the template is being applied to a building, so the building gets a customized script.
+
+For example, `(act Floodgate.SetHeight {% (getnum Floodgate.MaxHeight) %})` will get transformed to `(act Floodgate.SetHeight 2)` on a floodgate of height 2.
+
+Preprocessor statements can also be a binary or logical operator. In this case, the "result" is always an empty string, but the expression is required to evaluate to `true`. If not, then an error will be raised, and the rule will not be allowed to be applied to the building. For example, `{% (ge (getnum Floodgate.MaxHeight) 2) %}(act Floodgate.SetHeight 2)` will be rejected on floodgates that has max height less than 2.
