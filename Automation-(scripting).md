@@ -58,7 +58,7 @@ The available binary operators are:
 
 Note that for the string value type, only `eq` and `ne` make sense. The parser will throw an error of you try to use any other binary operator on a string value.
 
-### Logical operators
+### Boolean operators
 
 Only two are supported: `and` and `or`. These operators can accept any number of arguments, but not less than two. Every argument is required to be a __logical operator__.
 
@@ -78,10 +78,10 @@ Examples:
 - `(div arg1 arg2)`
 - `(min arg1 arg2 ...)`
 - `(max arg1 arg2 ...)`
-- `(round arg1)` - rounds the avlue to the mnearest int value. E.g. `(round (sub 100 40))` will give value `100` (`1.0f`).
+- `(round arg1)` - rounds the value to the nearest int value. E.g. `(round (sub 100 40))` will give value `100` (`1.0f`).
 
 Examples:
-- `(round (sub 100 40))`. Substracts `0.4f` from `1.0f`, which gvies result `0.6f`. Then, teh result is rouded to teh nearest ineteger: `1.0f`. Thus, teh result of this statement is value `100`.
+- `(round (sub 100 40))`. Subtracts `0.4f` from `1.0f`, which gives the result `0.6f`. Then, the result is rounded to the nearest integer: `1.0f`. Thus, the result of this statement is value `100`.
 - `(min 0 (sub 0 100) 200)`. Gives value `0`: `min(0, -1.0f, 2.0f)`.
 - `(div 1 0)`. Results in a script executing error: division by zero. The game won't crash, but the rule will get permanently disabled.
 
@@ -133,4 +133,4 @@ The scripts can have statements that will be executed during parsing. The result
 
 For example, `(act Floodgate.SetHeight {% (getnum Floodgate.MaxHeight) %})` will get transformed to `(act Floodgate.SetHeight 2)` on a floodgate of height 2.
 
-Preprocessor statements can also be a binary or logical operator. In this case, the "result" is always an empty string, but the expression is required to evaluate to `true`. If not, then an error will be raised, and the rule will not be allowed to be applied to the building. For example, `{% (ge (getnum Floodgate.MaxHeight) 2) %}(act Floodgate.SetHeight 2)` will be rejected on floodgates that has max height less than 2.
+Preprocessor statements can also be logical operators. In this case, the result of preprocessing is always an empty string, but the expression is required to evaluate to `true`. If not, then an error will be raised, and the rule will not be allowed to be applied to the building. For example, `{% (ge (getnum Floodgate.MaxHeight) 2) %}(act Floodgate.SetHeight 2)` will be rejected on floodgates that has max height less than 2.
