@@ -88,11 +88,12 @@ Examples:
 
 Signal operator is written as: `(sig <NameOfTheSignal> arg1 arg2 ...)`. At this point, there are no signals that accept arguments, but they can be added later.
 
-* `Weather.Season` - returns the current weather season as a string. The possible values are: "drought", "badtide", and "temperate".
-* `Inventory.InputGood.<good_id>` - returns the good amount stored as the building's inventory input. The `good_id` part specifies which good is being checked.
-* `Inventory.OutputGood.<good_id>` - returns the good amount stored as the building's inventory output (the product, if it's a workshop). In the stockpiles, all goods are checked for "output".
-* `District.Bots` - returns the number of bots in the district to which the building is connected. If the building is not connected to any district, then the result is `0`.
-* `District.Beavers` - returns the number of beavers, adults and kittens, in the district to which the building is connected. If the building is not connected to any district, then the result is `0`.
+- `Weather.Season` - returns the current weather season as a string. The possible values are: "drought", "badtide", and "temperate".
+- `Inventory.InputGood.<good_id>` - returns the good amount stored as the building's inventory input. The `good_id` part specifies which good is being checked.
+- `Inventory.OutputGood.<good_id>` - returns the good amount stored as the building's inventory output (the product, if it's a workshop). In the stockpiles, all goods are checked for "output".
+- `District.Bots` - returns the number of bots in the district to which the building is connected. If the building is not connected to any district, then the result is `0`.
+- `District.Beavers` - returns the number of beavers, adults and kittens, in the district to which the building is connected. If the building is not connected to any district, then the result is `0`.
+- `District.NumberOfBeds` - returns number of sleeping places (beds) for the beavers, in the district to which the building is connected. If the building is not connected to any district, then the result is `0`.
 
 Usage examples:
 - `(eq (sig Weather.Season) 'drought')`. Triggers when the weather season changes to Drought.
@@ -103,7 +104,7 @@ Usage examples:
 Action operator does the actual effect on the building. It's syntax: `(act <NameOfTheAction> arg1 arg2 ...)`. Some actions have arguments, and some don't. The action argument can be a constant or a signal. If the building doesn't have a relevant component(s), the parsing error is raised.
 
 - `Debug.Log`. Accepts exactly only _value_ argument. It will be written to the game's logs. E.g. `(act Debug.Log 'Hello!')`.
-- `Pausable.Pause` / `Pausable.Unpause`. Doesn't accept arguments. Pauses or resumes the building.
+- `Pausable.Pause` / `Pausable.Unpause`. Pauses or resumes the building.
 - `Inventory.StartEmptying` / `Inventory.StopEmptying`. Enables or disables "emptying" mode on the storage. In the game, this mode is intended to be used on the stockpiles only. However, many other buildings have it, and the mode can be activated on them.
   * _Be careful!_ This mode instructs the workers to remove __all__ goods from the building, even if they are ingredients of a workshop recipe.
 - `Floodgate.SetHeight`. Sets the floodgate to the specified value. The game properly handles the boundaries (negative values and a too large height value), but the Automation mod shows the values "as-is" in the rules descriptions. If you don't want to see awkward text in the UI, consider using min/max functions to limit the value.
