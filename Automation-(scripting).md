@@ -40,23 +40,22 @@ This is a set of operators that are made for the condition checking. The conditi
 
 ### Binary operators
 
-As the name assumes, there are always exactly _two_ arguments. The first argument is always __a signal__, and the second can be either a constant or a signal.
-
-Examples:
-- `(eq (sig Wather.Season) 'drought')` - a correct condition that will evaluate to `true` when the weather season changes to Drought.
-- `(eq 'drought' (sig Wather.Season))` - an __error__! The first argument must be a signal.
-- `(eq (sig Wather.Season) (sig Wather.Season))` - an absurd example that always evalautes to `true`, but it illustrates that the right value is not required to be a constant.
+As the name assumes, there are always exactly _two_ arguments. Any values are accepted, but keep in mind that the proper condition should have at least one signal referred. Or else, it will never be called: no signal - no callback on change.
 
 The available binary operators are:
 
 * `eq` - "is equal to".
 * `ne` - "is not equal to".
-* `gt` - "is greater than".
-* `ge` - "is greater then or eqaul to".
-* `lt` - "is less than".
-* `le` - "is less than and equal to".
+* `gt` - "is greater than". Only works for the numeric values.
+* `ge` - "is greater then or eqaul to". Only works for the numeric values.
+* `lt` - "is less than". Only works for the numeric values.
+* `le` - "is less than and equal to". Only works for the numeric values.
 
-Note that for the string value type, only `eq` and `ne` make sense. The parser will throw an error of you try to use any other binary operator on a string value.
+Examples:
+- `(eq (sig Wather.Season) 'drought')` - a correct condition that will evaluate to `true` when the weather season changes to Drought.
+- `(eq 'drought' (sig Wather.Season))` - the same as above, it's still correct.
+- `(eq 'drought' 'drought')` - syntactically correct... __error__! Such a statement won't parse in the rule condition definition since it doesn't contain any signal. However, it will work fine in the preprocessor: it will always evaluate to `true`.
+- `(eq (sig Wather.Season) (sig Wather.Season))` - an absurd example that always evaluates to `true`, but it illustrates that the right value is not required to be a constant.
 
 ### Boolean operators
 
