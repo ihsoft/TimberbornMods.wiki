@@ -6,8 +6,8 @@ Starting from version `2.0.0`, the mod supports a new format of the rules: **scr
 
 - There are **"signals"** that provide string or numeric values. They are primarily used in conditions but can also be used as value parameters in actions. When something happens in the Timberborn universe, a signal can trigger. If there is a condition for this signal, it will be handled, and the action will execute (if the condition evaluates to `true`).
 - Signals can be **global** (e.g., the current weather season change) or **bound to a specific building** (e.g., inventory changes).
-- **Actions** are always bound to a specific building. They execute only on the same building to which the rule belongs. Different buildings have different actions. E.g. a floodgate can have action `SetHeight`, but it won't make any sense for an inventory.
-- The conditions that depend on a signal are only checked when the signal changes its value. E.g. the weather season singnal will only trigger when the season changes. The conditions that depends on it, will not be checked on a regular basis!
+- **Actions** are always bound to a specific building. They execute only in the same building to which the rule belongs. Different buildings have different actions. E.g. a floodgate can have an action `SetHeight`, but it won't make any sense for an inventory.
+- The conditions that depend on a signal are only checked when the signal changes its value. E.g. The weather season signal will only trigger when the season changes. The conditions that depend on it, will not be checked on a regular basis!
 
 When you manually create scripts, you need to understand which building they will be working on. Else, the script won't compile.
 
@@ -27,8 +27,8 @@ The script follows the [Lisp syntax convention](https://en.wikipedia.org/wiki/Li
 Operator is recorded as `(<OperatorName> arg1 arg2 ...)`. It depends on the specific operator how many arguments it has. There are also restrictions to what values can the arguments have. Sometimes, another operator can be a value, but in the other cases a constant value may be required. Checkout the guide below to learn which operator needs what.
 
 The arguments can be:
-* __A strings constant__. They must be quoted with single quote sumbol. E.g. `'MapleSyrup'`.
-* __A number__. All numbers in the scripts are _real numbers_, written with a 2-digits fixed precision. That is, the value `1.50` will be recorded as `150`. And value `1.555` cannot be written in the script, you has to round it up to the last two digits - `1.56`. Examples:
+* __A string constant__. They must be quoted with a single quote symbol. E.g. `'MapleSyrup'`.
+* __A number__. All numbers in the scripts are _real numbers_, written with a 2-digits fixed precision. That is, the value `1.50` will be recorded as `150`. And the value `1.555` cannot be written in the script, you have to round it up to the last two digits - `1.56`. Examples:
   * Script value `100` means `1` in the game.
   * Script value `123` means `1.23` in the game.
   * Script value `1230` means `12.34` in the game.
@@ -47,7 +47,7 @@ The available binary operators are:
 * `eq` - "is equal to".
 * `ne` - "is not equal to".
 * `gt` - "is greater than". Only works for the numeric values.
-* `ge` - "is greater then or eqaul to". Only works for the numeric values.
+* `ge` - "is greater than or equal to". Only works for the numeric values.
 * `lt` - "is less than". Only works for the numeric values.
 * `le` - "is less than and equal to". Only works for the numeric values.
 
@@ -86,19 +86,19 @@ Examples:
 
 ## Signals
 
-Signal operator are written as: `(sig <NameOfTheSignal> arg1 arg2 ...)`. At this point, there are no signals that accept arguments, but they can be added later.
+Signal operator is written as: `(sig <NameOfTheSignal> arg1 arg2 ...)`. At this point, there are no signals that accept arguments, but they can be added later.
 
 * `Weather.Season` - returns the current weather season as a string. The possible values are: "drought", "badtide", and "temperate".
-* `Inventory.InputGood.<good_id>` - returns the good amount stored as the buildings inventory input. The `good_id` part specifies which good is being checked.
-* `Inventory.OutputGood.<good_id>` - returns the good amount stored as the buildings inventory output (the product, if it's a workshop). In the stockpiles, all goods are checked for "output".
-* `District.Bots` - returns the number of bots in the district to which the building is connected. If the buildig is not connected to any district, then then the result is `0`.
-* `District.Beavers` - returns the number of beavers, adaults and kittens, in the district to which the building is connected. If the buildig is not connected to any district, then then the result is `0`.
+* `Inventory.InputGood.<good_id>` - returns the good amount stored as the building's inventory input. The `good_id` part specifies which good is being checked.
+* `Inventory.OutputGood.<good_id>` - returns the good amount stored as the building's inventory output (the product, if it's a workshop). In the stockpiles, all goods are checked for "output".
+* `District.Bots` - returns the number of bots in the district to which the building is connected. If the building is not connected to any district, then the result is `0`.
+* `District.Beavers` - returns the number of beavers, adults and kittens, in the district to which the building is connected. If the building is not connected to any district, then the result is `0`.
 
 Usage examples:
 - `(eq (sig Weather.Season) 'drought')`. Triggers when the weather season changes to Drought.
 - `(gt (sig Inventory.InputGood.Planks) 10000)`. Triggers when inventory gets more than 100 items of Planks (`10000` in the script is `100` integer number).
 
-## Action
+## Actions
 
 Action operator does the actual effect on the building. It's syntax: `(act <NameOfTheAction> arg1 arg2 ...)`. Some actions have arguments, and some don't. The action argument can be a constant or a signal.
 
@@ -110,7 +110,7 @@ Usage examples:
 - `(act Floodgate.SetHeight (sig Signals.MyCustomSignal))`. Sets floodgate height to the current value of the custom signal `MyCustomSignal`
   - _Custom signals are not implemented as of 3/9/2025. It's a future feature._
 
-__WARNING__. If you use a signal value as an argument, keep in mind that the action is bond to the __condition__. If the condition didn't trigger, the action will not execute. That's being said, if you use a signal as a value to the action and need the action re-executed on the signal change, this signal must aslo be a part of the condition of the rule.
+__WARNING__. If you use a signal value as an argument, keep in mind that the action is bound to the __condition__. If the condition didn't trigger, the action will not execute. That being said, if you use a signal as a value to the action and need the action re-executed on the signal change, this signal must also be a part of the condition of the rule.
 
 ## Access operators
 
