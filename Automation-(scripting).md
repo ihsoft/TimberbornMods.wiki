@@ -70,7 +70,7 @@ Examples:
 - `(and (eq ...) (eq ...) (eq ...))`. Three conditions, checked for "and" term: `<arg1> and <arg2> and <arg3>`.
 - `(and (eq ...) (or (eq ...) (eq ...)))`. Three conditions, checked for a mix of terms: `<arg1> and (<arg2> or <arg3>)`.
 
-### Mathematical operators
+## Mathematical operators
 
 - `(add arg1 arg2)`
 - `(sub arg1 arg2)`
@@ -79,6 +79,11 @@ Examples:
 - `(min arg1 arg2 ...)`
 - `(max arg1 arg2 ...)`
 - `(round arg1)` - rounds the avlue to the mnearest int value. E.g. `(round (sub 100 40))` will give value `100` (`1.0f`).
+
+Examples:
+- `(round (sub 100 40))`. Substracts `0.4f` from `1.0f`, which gvies result `0.6f`. Then, teh result is rouded to teh nearest ineteger: `1.0f`. Thus, teh result of this statement is value `100`.
+- `(min 0 (sub 0 100) 200)`. Gives value `0`: `min(0, -1.0f, 2.0f)`.
+- `(div 1 0)`. Results in a script executing error: division by zero. The game won't crash, but the rule will get permanently disabled.
 
 ## Signals
 
