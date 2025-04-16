@@ -36,11 +36,13 @@ The arguments can be:
 
 ## Logical operators
 
-This is a set of operators that are made for condition checking. They cannot be used as "values" even though true/false are technically also values.
+This is a set of operators that are made for condition checking.
 
 ### Binary operators
 
 As the name assumes, there are always exactly _two_ arguments. Any values are accepted, but keep in mind that the proper condition should have at least one signal referred. Or else, it will never be called: no signal - no callback on change.
+
+Binary operators accept value operads and return a boolean result.
 
 The available binary operators are:
 
@@ -59,7 +61,7 @@ Examples:
 
 ### Boolean operators
 
-Only two are supported: `and` and `or`. These operators can accept any number of arguments, but not less than two. Every argument is required to be a __logical operator__.
+Only two are supported: `and` and `or`. These operators can accept any number of arguments, but not less than two. Every argument is required to be a __binary operator__.
 
 - `(and arg1 arg2 ...)`
 - `(or arg1 arg2 ...)`
@@ -71,12 +73,14 @@ Examples:
 
 ## Mathematical operators
 
-- `(add arg1 arg2)`
-- `(sub arg1 arg2)`
-- `(mul arg1 arg2)`
-- `(div arg1 arg2)`
-- `(min arg1 arg2 ...)`
-- `(max arg1 arg2 ...)`
+These operators accept and return the strings or numbers values.
+
+- `(add arg1 arg2)`. Addition.
+- `(sub arg1 arg2)`. Substraction. 
+- `(mul arg1 arg2)`. Multiplication.
+- `(div arg1 arg2)`. Division.
+- `(min arg1 arg2 ...)`. Pick the minimum value in the set.
+- `(max arg1 arg2 ...)`. Pick the maximum value in the set.
 - `(round arg1)` - rounds the value to the nearest int value. E.g. `(round (sub 100 40))` will give value `100` (`1.0f`).
 
 Examples:
@@ -86,7 +90,7 @@ Examples:
 
 ## Signals
 
-Signal operator is written as: `(sig <NameOfTheSignal> arg1 arg2 ...)`. At this point, there are no signals that accept arguments, but they can be added later.
+Signal operator is written as: `(sig <NameOfTheSignal> arg1 arg2 ...)`. At this point, there are no signals that accept arguments, but they can be added later. Signals can return either a number or a string, but the same signal cannot deal with the both types.
 
 - `Weather.Season` - returns the current weather season as a string. The possible values are: "drought", "badtide", and "temperate".
 - `Inventory.InputGood.<good_id>` - returns the good amount stored as the building's inventory input. The `good_id` part specifies which good is being checked.
