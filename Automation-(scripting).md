@@ -5,9 +5,9 @@ Starting from version `2.0.0`, the mod supports a new format of the rules: **scr
 # Main Concepts of the Scripting Approach
 
 - There are **"signals"** that provide string or numeric values. They are primarily used in conditions but can also be used as value parameters in actions. When something happens in the Timberborn universe, a signal can trigger. If there is a condition for this signal, it will be handled, and the action will execute (if the condition evaluates to `true`).
-- Signals can be **global** (e.g., the current weather season change) or **bound to a specific building** (e.g., inventory changes).
-- **Actions** are always bound to a specific building. They execute only in the same building to which the rule belongs. Different buildings have different actions. E.g. a floodgate can have an action `SetHeight`, but it won't make any sense for an inventory.
-- The conditions that depend on a signal are only checked when the signal changes its value. E.g. The weather season signal will only trigger when the season changes. The conditions that depend on it, will not be checked on a regular basis!
+- Signals can be **global** (e.g. the current weather season change), **bound to a specific building** (e.g. inventory changes), or be limited to a **district scope** (e.g., population changes).
+- **Actions** are always bound to a specific building. They execute only in the same building to which the rule belongs. Different buildings can have different actions. E.g. a floodgate can have an action `SetHeight`, but it won't make any sense for an inventory.
+- The conditions that depend on a signal are only checked when the signal changes its value. E.g. the weather season signal will only trigger when the season changes. The conditions that depend on it, will not be checked on a regular basis!
 
 When you manually create scripts, you need to understand which building they will be working on. Else, the script won't compile.
 
