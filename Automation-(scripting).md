@@ -1,3 +1,5 @@
+*__THIS IS A DRAFT DOCUMENT! Come later to see the final version.__*
+
 Starting from version `2.0.0`, the mod supports a new format of the rules: **scripted rules**. That is, you can set up conditions and actions via a simple scripting language. And these actions can be changed during the game!
 
 # Main Concepts of the Scripting Approach
@@ -67,6 +69,16 @@ Examples:
 
 - `(and (eq ...) (eq ...) (eq ...))`. Three conditions, checked for "and" term: `<arg1> and <arg2> and <arg3>`.
 - `(and (eq ...) (or (eq ...) (eq ...)))`. Three conditions, checked for a mix of terms: `<arg1> and (<arg2> or <arg3>)`.
+
+### Mathematical operators
+
+- `(add arg1 arg2)`
+- `(sub arg1 arg2)`
+- `(mul arg1 arg2)`
+- `(div arg1 arg2)`
+- `(min arg1 arg2 ...)`
+- `(max arg1 arg2 ...)`
+- `(round arg1)` - rounds the avlue to the mnearest int value. E.g. `(round (sub 100 40))` will give value `100` (`1.0f`).
 
 ## Signals
 
