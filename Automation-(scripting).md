@@ -34,9 +34,9 @@ The arguments can be:
   * Script value `1230` means `12.34` in the game.
 * __A signal__. Signal provides either a string or a numeric value. You can use it everywhere unless it's declared the constant is required.
 
-## Condition operators
+## Logical operators
 
-This is a set of operators that are made for the condition checking. The condition must always be a __logical__ operator.
+This is a set of operators that are made for condition checking. They cannot be used as "values" even though true/false are technically also values.
 
 ### Binary operators
 
