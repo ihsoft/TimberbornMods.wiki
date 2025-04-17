@@ -73,7 +73,7 @@ Examples:
 
 ## Mathematical operators
 
-These operators accept and return the strings or numbers values.
+These operators accept and return the numbers values.
 
 - `(add arg1 arg2)`. Addition.
 - `(sub arg1 arg2)`. Substraction. 
