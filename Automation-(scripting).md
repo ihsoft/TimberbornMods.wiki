@@ -133,7 +133,7 @@ The both operators have an extended meaning and calling syntax to access collect
 - `(getnum ComponentName.ListPropertyName)` returns the number of elements in the collection.
 - `(getnum ComponentName.ListPropertyName 2)` returns the 3rd element of the collection (zero based indexes). If there are not enough elements, then error is raised.
 
-Note that in difference to signals, the conditions will not be notified if the property value changed.
+Note that in difference to signals, the access operators will not notify the related condition about the property value change.
 
 # Preprocessor
 
