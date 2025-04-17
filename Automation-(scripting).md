@@ -13,7 +13,7 @@ When you manually create scripts, you need to understand which building they wil
 
 You can add your scripts via the new Rules Editor dialog. Simple scripts can be made via the visual constructor, but if you need complex conditions, you need to write them as a script.
 
-TBD: give a screenshot here.
+![image](https://github.com/user-attachments/assets/8d991411-7604-4aab-bf39-7df532e1a257)
 
 # Script Syntax  
 
