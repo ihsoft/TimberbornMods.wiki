@@ -6,5 +6,6 @@ This repository contains several different mods. Some mods may have own Wiki pag
 
 * [Automation](./Automation-ru-RU)
 * [Automation (scripting)](./Automation-(scripting)-ru-RU)
+* [Автоматизация (скрипты)](./Автоматизация-(скрипты))
 * [Smart Power](./Smart-Power-ru-RU)
 * [Timber Commons](./Timber-Commons-ru-RU)
