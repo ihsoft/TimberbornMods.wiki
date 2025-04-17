@@ -1,11 +1,10 @@
-# Welcome to the TimberbornMods wiki!
+# Добропожалоать в Вики по моду TimberbornMods от автора IgorZ!
 
-This repository contains several different mods. Some mods may have own Wiki pages and some may not have Wiki at all.
+Этот репозиторий содержит несколько разных модов. Для каких-то есть Вики, а для каких-то нет. Извините.
 
-## Content
+## Содержание
 
-* [Automation](./Automation-ru-RU)
-* [Automation (scripting)](./Automation-(scripting)-ru-RU)
+* [Автоматизация (общий обзор)](./Автоматизация.-Обзор)
 * [Автоматизация (скрипты)](./Автоматизация-(скрипты))
-* [Smart Power](./Smart-Power-ru-RU)
-* [Timber Commons](./Timber-Commons-ru-RU)
+* [SmartPower](./SmartPower)
+* [TimberCommons](./TimberCommons)

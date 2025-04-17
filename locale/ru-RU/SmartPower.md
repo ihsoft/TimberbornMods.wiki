@@ -1,3 +1,5 @@
+**На русском языке эта странциа пока не доступна, но будет.**
+
 # Overview
 
 This mod modifies some power generating and consuming buildings to optimize power usage. It also adds some UI sugar to the existing components.
