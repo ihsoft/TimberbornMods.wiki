@@ -108,7 +108,7 @@ Usage examples:
 Action operator does the actual effect on the building. It's syntax: `(act <NameOfTheAction> arg1 arg2 ...)`. Some actions have arguments, and some don't. The action argument can be a constant or a signal. If the building doesn't have a relevant component(s), the parsing error is raised.
 
 - `Debug.LogStr`. Accepts exactly only _string_ value argument. It will be written to the game's logs. E.g. `(act Debug.LogStr 'Hello!')`.
-- `Debug.LogNum`. Teh same as above, but it expects the number argument. E.g. `(act Debug.LogStr 500)`.
+- `Debug.LogNum`. The same as above, but it expects the number argument. E.g. `(act Debug.LogNum 123)` will print value `1.23`.
 - `Pausable.Pause` / `Pausable.Unpause`. Pauses or resumes the building.
 - `Inventory.StartEmptying` / `Inventory.StopEmptying`. Enables or disables "emptying" mode on the storage. In the game, this mode is intended to be used on the stockpiles only. However, many other buildings have it, and the mode can be activated on them.
   * _Be careful!_ This mode instructs the workers to remove __all__ goods from the building, even if they are ingredients of a workshop recipe.
