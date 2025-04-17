@@ -1,94 +1,150 @@
-Starting from version `2.0.0`, the mod supports a new format of the rules: **scripted rules**. That is, you can set up conditions and actions via a simple scripting language. And these actions can be changed during the game!
+*__ЭТО ЧЕРНОВИК! Загляните позже, чтобы увидеть финальную версию документа.__*
 
-# Main Concepts of the Scripting Approach
+Начиная с версии `2.0.0`, мод поддерживает новый формат правил: **скрипты**. То есть, вы можете задавать условия и действия через простой скриптовый язык. Причем эти действия можно менять прямо во время игры!
 
-- There are **"signals"** that provide string or numeric values. They are primarily used in conditions but can also be used as value parameters in actions. When something happens in the Timberborn universe, a signal can trigger. If there is a condition for this signal, it will be handled, and the action will execute (if the condition evaluates to `true`).
-- Signals can be **global** (e.g., the current weather season change) or **bound to a specific building** (e.g., inventory changes).
-- **Actions** are always bound to a specific building. They execute only on the same building to which the rule belongs. Different buildings have different actions. E.g. a floodgate can have action `SetHeight`, but it won't make any sense for an inventory.
-- The conditions that depend on a signal are only checked when the signal changes its value. E.g. the weather season singnal will only trigger when the season changes. The conditions that depends on it, will not be checked on a regular basis!
+# Основные концепции скриптового подхода
 
-When you manually create scripts, you need to understand which building they will be working on. Else, the script won't compile.
+- Существуют **"сигналы"**, которые представляют собой строковые или числовые значения. Они в основном используются в условиях, но также могут применяться как параметры значений в действиях. Когда что-то происходит во вселенной Timberborn, сигнал может сработать. Если для него задано условие — оно будет обработано, и тогда выполнится действие (если условие возвращает `true`).
 
-You can add your scripts via the new Rules Editor dialog. Simple scripts can be made via the visual constructor, but if you need complex conditions, you need to write them as a script.
+- __Сигналы__ могут быть **глобальными** (например, смена сезона погоды), **привязанными к определенному зданию** (например, изменения в инвентаре склада) или ограниченными **уровнем района** (например, изменения в численности населения в районе).
+- __Действия__ всегда привязаны к определенному зданию. Они выполняются только на том здании, к которому относится правило. Разные здания могут иметь разные действия. Например, шлюз может иметь действие `SetHeight`, но оно не будет иметь смысла для склада.
+- Условия, зависящие от сигнала, проверяются только при изменении значения сигнала. Например, сигнал сезона погоды сработает только при его изменении. Условия, основанные на нем, не будут проверяться пока изменение не случится!
 
-TBD: give a screenshot here.
+Вы можете добавлять свои скрипты через новое диалоговое окно редактора правил. Простые скрипты можно создать через визуальный конструктор, но для сложных условий необходимо писать их вручную.
 
-# Script Syntax  
+TBD: вставить скриншот сюда.
 
-The script follows the [Lisp syntax convention](https://en.wikipedia.org/wiki/Lisp_(programming_language)). Both the condition and action are **operators**:
+При ручном создании скриптов необходимо понимать, для какого здания они предназначены и поддерживает ли оно необходимые условия и действия. Иначе скрипт не скомпилируется.
 
-- The **condition** must be a **logical operator**.
-- The **action** must be an operator `act`.
+# Синтаксис скрипта
 
-# Operators
+Скрипт следует [конвенции синтаксиса языка Lisp](https://en.wikipedia.org/wiki/Lisp_(programming_language)). Как условие, так и действие являются **операторами**:
 
-Operator is recorded as `(<OperatorName> arg1 arg2 ...)`. It depends on the specific operator how many arguments it has. There are also restrictions to what values can the arguments have. Sometimes, another operator can be a value, but in the other cases a constant value may be required. Checkout the guide below to learn which operator needs what.
+- **Условие** должно быть **логическим оператором**.
+- **Действие** должно быть оператором `act`.
 
-The arguments can be:
-* __A strings constant__. They must be quoted with single quote sumbol. E.g. `'MapleSyrup'`.
-* __A number__. All numbers in the scripts are _real numbers_, written with a 2-digits fixed precision. That is, the value `1.50` will be recorded as `150`. And value `1.555` cannot be written in the script, you has to round it up to the last two digits - `1.56`. Examples:
-  * Script value `100` means `1` in the game.
-  * Script value `123` means `1.23` in the game.
-  * Script value `1230` means `12.34` in the game.
-* __A signal__. Signal provides either a string or a numeric value. You can use it everywhere unless it's declared the constant is required.
+# Операторы
 
-## Condition operators
+Оператор записывается как `(<ИмяОператора> арг1 арг2 ...)`. Количество аргументов зависит от конкретного оператора. Также есть ограничения на допустимые значения аргументов. Иногда в качестве значения может быть другой оператор, но бывает, что требуется только константа. Ознакомьтесь с руководством ниже, чтобы узнать, какие операторы что поддерживают.
 
-This is a set of operators that are made for the condition checking. The condition must always be a __logical__ operator.
+Аргументы могут быть:
 
-### Binary operators
+* __Строковой константой__. Текст обязательно заключать в одинарные кавычки. Например: `'MapleSyrup'`.
+* __Числом__. Все числа в скриптах — это _вещественные числа__ с фиксированной точностью до двух знаков. То есть, значение `1.50` записывается как `150`. А значение `1.555` нельзя записать напрямую — нужно округлить его до `1.56`. 
+Примеры:
+  * Значение скрипта `100` означает `1` в игре.
+  * Значение скрипта `123` означает `1.23` в игре.
+  * Значение скрипта `1230` означает `12.30` в игре.
+* __Сигналом__. Сигнал возвращает строку или число. Его можно использовать везде, кроме случаев, когда требуется константа.
 
-As the name assumes, there are always exactly _two_ arguments. The first argument is always __a signal__, and the second can be either a constant or a signal.
+## Логические операторы
 
-Examples:
-- `(eq (sig Wather.Season) 'drought')` - a correct condition that will evaluate to `true` when the weather season changes to Drought.
-- `(eq 'drought' (sig Wather.Season))` - an __error__! The first argument must be a signal.
-- `(eq (sig Wather.Season) (sig Wather.Season))` - an absurd example that always evalautes to `true`, but it illustrates that the right value is not required to be a constant.
+Это набор операторов для проверки условий.
 
-The available binary operators are:
+### Бинарные операторы
 
-* `eq` - "is equal to".
-* `ne` - "is not equal to".
-* `gt` - "is greater than".
-* `ge` - "is greater then or eqaul to".
-* `lt` - "is less than".
-* `le` - "is less than and equal to".
+Как следует из названия, у них всегда ровно _два_ аргумента. Допустимы любые значения, но важно, чтобы хотя бы один из них был сигналом. Иначе условие никогда не будет вызвано: нет сигнала — нет возможности отреагировать на изменение.
 
-Note that for the string value type, only `eq` and `ne` make sense. The parser will throw an error of you try to use any other binary operator on a string value.
+Бинарные операторы принимают операнды значений и возвращают логический результат.
 
-### Logical operators
+Доступные бинарные операторы:
 
-Only two are supported: `and` and `or`. These operators can accept any number of arguments, but not less than two. Every argument is required to be a __logical operator__.
+* `eq` — "равно".
+* `ne` — "не равно".
+* `gt` — "больше чем". Только для чисел.
+* `ge` — "больше или равно". Только для чисел.
+* `lt` — "меньше чем". Только для чисел.
+* `le` — "меньше или равно". Только для чисел.
 
-- `(and arg1 arg2 ...)`
-- `(or arg1 arg2 ...)`
+Примеры:
 
-Examples:
+- `(eq (sig Wather.Season) 'drought')` — корректное условие, которое вернет `true`, когда сезон погоды сменится на Засуху.
+- `(eq 'drought' (sig Wather.Season))` — то же самое, тоже корректно.
+- `(eq 'drought' 'drought')` — синтаксически верно, но.. __ошибочно__! Такое выражение не подойдет для условий, так как не содержит в себе сигнал. Однако будет работать в препроцессоре (всегда возвращает `true`).
+- `(eq (sig Wather.Season) (sig Wather.Season))` — абсурдный пример который всегда возвращает `true`, но он иллюстрирует собой, что второе значение не обязано быть константой.
 
-- `(and (eq ...) (eq ...) (eq ...))`. Three conditions, checked for "and" term: `<arg1> and <arg2> and <arg3>`.
-- `(and (eq ...) (or (eq ...) (eq ...)))`. Three conditions, checked for a mix of terms: `<arg1> and (<arg2> or <arg3>)`.
+### Булевы операторы
 
-## Signals
+Поддерживаются только два: `and` (И) и `or` (ИЛИ). Эти операторы принимают любое количество аргументов, но не менее двух. Каждый аргумент должен быть __бинарным оператором__.
 
-Signal operator are written as: `(sig <NameOfTheSignal> arg1 arg2 ...)`. At this point, there are no signals that accept arguments, but they can be added later.
+- `(and арг1 арг2 ...)`
+- `(or арг1 арг2 ...)`
 
-* `Weather.Season` - returns the current weather season as a string. The possible values are: "drought", "badtide", and "temperate".
-* `Inventory.InputGood.<good_id>` - returns the good amount stored as the buildings inventory input. The `good_id` part specifies which good is being checked.
-* `Inventory.OutputGood.<good_id>` - returns the good amount stored as the buildings inventory output (the product, if it's a workshop). In the stockpiles, all goods are checked for "output".
-* `District.Bots` - returns the number of bots in the district to which the building is connected. If the buildig is not connected to any district, then then the result is `0`.
-* `District.Beavers` - returns the number of beavers, adaults and kittens, in the district to which the building is connected. If the buildig is not connected to any district, then then the result is `0`.
+Примеры:
 
-Usage examples:
-- `(eq (sig Weather.Season) 'drought')`. Triggers when the weather season changes to Drought.
-- `(gt (sig Inventory.InputGood.Planks) 10000)`. Triggers when inventory gets more than 100 items of Planks (`10000` in the script is `100` integer number).
+- `(and (eq ...) (eq ...) (eq ...))` — три условия, проверяются как `<arg1> И <arg2> И <arg3>`.
+- `(and (eq ...) (or (eq ...) (eq ...)))` — три условия, в виде `<arg1> И (<arg2> ИЛИ <arg3>)`.
 
-## Action
+## Математические операторы
 
-Action operator does the actual effect on the building. It's syntax: `(act <NameOfTheAction> arg1 arg2 ...)`. Some actions have arguments, and some don't. The action argument can be a constant or a signal.
+Эти операторы принимают и возвращают только числа.
 
-Examples:
-- `(act Floodgate.SetHeight 100)`. Sets floodgate height to `1` (read above to learn why `100` turns into `1`).
-- `(act Floodgate.SetHeight (sig Signals.MyCustomSignal))`. Sets floodgate height to the current value of the custom signal `MyCustomSignal`
-  - _Custom signals are not implemented as of 3/9/2025. It's a future feature._
+- `(add arg1 arg2)` — сложение.
+- `(sub arg1 arg2)` — вычитание.
+- `(mul arg1 arg2)` — умножение.
+- `(div arg1 arg2)` — деление.
+- `(min arg1 arg2 ...)` — минимальное значение из набора.
+- `(max arg1 arg2 ...)` — максимальное значение из набора.
+- `(round arg1)` — округляет до ближайшего целого. Например, `(round (sub 100 40))` вернёт `100` (`1.0f`).
 
-__WARNING__. If you use a signal value as an argument, keep in mind that the action is bond to the __condition__. If the condition didn't trigger, the action will not execute. That's being said, if you use a signal as a value to the action and need the action re-executed on the signal change, this signal must aslo be a part of the condition of the rule.
+Примеры:
+
+- `(round (sub 100 40))` — `1.0f - 0.4f = 0.6f`, округляется до `1.0f`, результат: `100`.
+- `(min 0 (sub 0 100) 200)` — `min(0, -1.0f, 2.0f)` = `0`.
+- `(div 1 0)` — это ошибка выполнения скрипта: деление на ноль. Игра не упадет, но правило отключится и больше не будет исполняться.
+
+## Сигналы
+
+Оператор сигнала: `(sig <ИмяСигнала> арг1 арг2 ...)`. Сейчас нет сигналов с аргументами, но они могут появиться позже. Сигналы возвращают либо число, либо строку. Один и тот же сигнал не может возвращать и то, и другое одновременно.
+
+- `Weather.Season` — возвращает текущий сезон как строку: "drought", "badtide", "temperate".
+- `Inventory.InputGood.<good_id>` — возвращает количество ресурса во входном инвентаре здания. `<good_id>` указывает, какой ресурс проверяется.
+- `Inventory.OutputGood.<good_id>` — возвращает количество продукции в выходном инвентаре.
+- `District.Bots` — количество ботов в районе, к которому подключено здание. Если здание не подключено ни к какому району — результат `0`.
+- `District.Beavers` — количество бобров (взрослых и детенышей) в районе. Если здание не подключено ни к какому району — результат `0`.
+- `District.NumberOfBeds` — количество спальных мест (кроватей) для бобров в районе. Без подключения — `0`.
+
+Примеры использования:
+- `(eq (sig Weather.Season) 'drought')` — срабатывает при смене сезона на Засуху.
+- `(gt (sig Inventory.InputGood.Planks) 10000)` — срабатывает, если в инвентаре более 100 досок (`10000` = `100` в игре).
+
+## Действия
+
+Оператор действия выполняет эффект над зданием. Синтаксис: `(act <ИмяДействия> арг1 арг2 ...)`. Некоторые действия требуют аргументы, другие нет. Аргумент может быть константой или сигналом. Если здание не имеет нужных компонентов, то это приведет к ошибке компиляции.
+
+- `Debug.LogStr` — принимает один строковый аргумент. Эта строка записывается в лог. Например: `(act Debug.LogStr 'Hello!')`.
+- `Debug.LogNum` — то же, что и выше, но аргумент - это число. Например: `(act Debug.LogNum 123)` напечатает в журнал число `1.23`.
+- `Pausable.Pause` / `Pausable.Unpause` — ставит здание на паузу или снимает с неё.
+- `Inventory.StartEmptying` / `Inventory.StopEmptying` — включает или выключает режим "очистки" склада. Используется в основном для хранилищ, но может применяться и к другим зданиям.
+  * _Будьте осторожны!_ В этом режиме рабочие выносят __все__ ресурсы из здания, даже если это ингредиенты для рецепта.
+- `Floodgate.SetHeight` — устанавливает высоту шлюза. Игра корректно обрабатывает граничные значения, но мод показывает значения "как есть". Чтобы избежать странных значений в UI, используйте функции `min/max`.
+
+Примеры использования:
+
+- `(act Floodgate.SetHeight 100)` — устанавливает высоту шлюза в `1`.
+- `(act Floodgate.SetHeight (sig Signals.MyCustomSignal))` — устанавливает высоту шлюза в соответствии со значением пользовательского сигнала `MyCustomSignal`.
+  - _Пользовательские сигналы ещё не реализованы по состоянию на 09.03.2025._
+
+__ВНИМАНИЕ!__. Если вы используете значение сигнала как аргумент, помните: действие связано с __условием__. Без срабатывания условия действие не выполнится. То есть, если вы хотите, чтобы действие выполнялось при изменении сигнала, он должен быть частью условия.
+
+## Операторы доступа
+
+Эти операторы извлекают данные из игровых компонентов здания. Используются в продвинутых скриптах. Компонент должен существовать в здании, иначе возникнет ошибка.
+
+- `(getnum ComponentName.PropertyName)` — возвращает числовое значение свойства. Поддерживаются типы: int, float, bool. Для `bool`: `true = 100`, `false = 0`.
+- `(getstr ComponentName.PropertyName)` — возвращает строковое значение свойства. Если тип другой, то это приведёт к ошибке.
+
+При доступе к коллекциям, данный оператор имеет расширенный синтаксис:
+
+- `(getnum ComponentName.ListPropertyName)` — возвращает количество элементов в коллекции.
+- `(getnum ComponentName.ListPropertyName 2)` — возвращает 3-й элемент коллекции (индексация с нуля). Если элементов меньше, то это приведёт к ошибке.
+
+В отличие от сигналов, операторы доступа отслеживают изменения значений. Они не смогут исполнить правило если значение изменится.
+
+# Препроцессор
+
+Скрипты могут содержать выражения, исполняемые при компиляции. Результат исполнения таких выражений заменяет их текст. Затем выражение компилируется как обычно. Это имеет смысл только в шаблонах — препроцессор срабатывает при применении шаблона к зданию.
+
+Пример: `(act Floodgate.SetHeight {% (getnum Floodgate.MaxHeight) %})` превратится в `(act Floodgate.SetHeight 2)`, если у шлюза высота 2.
+
+Также препроцессор может обрабатывать логические выражения. В этом случае, выражение должно вернуть значение `true`. Если результат исполнения оказался `false`, то возникает ошибка компиляции, и шаблон не применяется. Пример: `{% (ge (getnum Floodgate.MaxHeight) 2) %}(act Floodgate.SetHeight 2)` не сработает на шлюзах с высотой < 2.
