@@ -31,7 +31,7 @@ The arguments can be:
 * __A number__. All numbers in the scripts are _real numbers_, written with a 2-digits fixed precision. That is, the value `1.50` will be recorded as `150`. And the value `1.555` cannot be written in the script, you have to round it up to the last two digits - `1.56`. Examples:
   * Script value `100` means `1` in the game.
   * Script value `123` means `1.23` in the game.
-  * Script value `1230` means `12.34` in the game.
+  * Script value `1234` means `12.34` in the game.
 * __A signal__. Signal provides either a string or a numeric value. You can use it everywhere unless it's declared the constant is required.
 
 ## Logical operators
