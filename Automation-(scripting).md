@@ -61,7 +61,7 @@ Examples:
 
 ### Boolean operators
 
-Only two are supported: `and` and `or`. These operators can accept any number of arguments, but not less than two. Every argument is required to be a __binary operator__.
+Only two are supported: `and` and `or`. These operators can accept any number of arguments, but not less than two. Every argument is required to be a __logical operator__.
 
 - `(and arg1 arg2 ...)`
 - `(or arg1 arg2 ...)`
