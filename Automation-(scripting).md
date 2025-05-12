@@ -101,7 +101,7 @@ Signal operator is written as: `(sig <NameOfTheSignal> arg1 arg2 ...)`. At this 
 
 Usage examples:
 - `(eq (sig Weather.Season) 'drought')`. Triggers when the weather season changes to Drought.
-- `(gt (sig Inventory.InputGood.Planks) 10000)`. Triggers when inventory gets more than 100 items of Planks (`10000` in the script is `100` integer number).
+- `(gt (sig Inventory.InputGood.Plank) 10000)`. Triggers when inventory gets more than 100 items of Planks (`10000` in the script is `100` integer number).
 
 ## Actions
 
