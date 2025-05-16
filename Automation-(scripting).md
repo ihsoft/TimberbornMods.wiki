@@ -118,15 +118,14 @@ Global signals happen at the level of the whole settlement. They don't depend on
 
 | Signal name      | Description |
 |------------------|-------------|
-| `Signals.<CustomSignalName>` | Returns the value of the custom signal name "CustomSignalName". Only numbers can be returned and the value range checking is not applied to such signals. |
-| `Weather.Season` | Returns the current weather season as a string. The possible values are: "drought", "badtide", and "temperate". |
+| `Signals.<CustomSignalName>` | Triggers when action `Signals.Set` is executed (see above). Returns the value of custom signal `<CustomSignalName>`. Only numbers can be returned and the value range checking is not applied to such values. |
+| `Weather.Season` | Triggers when the weather season changes and returns a string that represents the current season. The allowed values are: "drought", "badtide", and "temperate". |
 
 <details>
 <summary>Examples</summary>
 
 - `(eq (sig Weather.Season) 'drought')`. Triggers when the weather season changes to Drought.
 - `(ne (sig Weather.Season) 'badtide')`. Triggers when the weather season changes and the new season is not Badtide.
-number).
 </details>
 
 ### District scoped signals
@@ -135,16 +134,24 @@ District signals are only available to the district buildings. That is, the buil
 
 | Signal name | Description |
 |-------------|-------------|
-| `District.Bots` | Returns the number of bots in the district to which the building is connected. If the building is not connected to any district, then the result is `0`. The returned value must be positive. |
-| `District.Beavers` | Returns the number of beavers, adults and kittens, in the district to which the building is connected. If the building is not connected to any district, then the result is `0`. The returned value must be positive. |
-| `District.NumberOfBeds` | Returns the number of sleeping places (beds) for the beavers, in the district to which the building is connected. If the building is not connected to any district, then the result is `0`. The returned value must be positive. |
+| `District.Bots` | Triggers when the number of bots in the district changes. Returns the current number of the bots as a positive _integer_. If the building is not connected to any district, then the result is `0`. |
+| `District.Beavers` | Triggers when the number of beavers, adults and kittens, changes. Returns the current number of the beavers as a positive _integer_. If the building is not connected to any district, then the result is `0`. |
+| `District.NumberOfBeds` | Triggers when the number of sleeping places (beds) for the beavers changes. Returns the total number of the beds as a positive _integer_. If the building is not connected to any district, then the result is `0`. The returned value is a positive _integer_. |
+
+<details>
+<summary>Examples</summary>
+
+- `(ge (sig District.Beaver) 0)`. Triggers each time a new beaver born.
+- `(ge (sig District.Bots) 500)`. Starts triggering when number of bots in the district exceeds 5.
+- `(ge (sig District.Bots) 501)`. Fails to compile, since the argument is required to be an _integer_ value, and value `5.01` is not.
+</details>
 
 ### Building signals
 
 | Signal name | Description |
 |-------------|-------------|
-| `Constructable.OnUnfinished.State` | Triggers when the building construction has complete. While the construction is in progress, the value of this signal is an empty string, and it's not triggering (obviously). When the construction is done, the value becomes "finished". This transition can happen only in in lifetime of a building. |
-| `Constructable.OnUnfinished.Progress` | Triggers when the construction progress advances, and returns the current progress as percentile: `0.0` - `1.0` (`0%` - `100%`). Once the maximum value reached, this sigal stops triggering. |
+| `Constructable.OnUnfinished.State` | Triggers when the building construction has complete. While the construction is in progress, the value of this signal is an empty _string_, and it's not triggering (obviously). When the construction is done, the value becomes "finished". This transition can happen only in in lifetime of a building. |
+| `Constructable.OnUnfinished.Progress` | Triggers when the construction progress advances, and returns the current progress as percentile: `0.0` - `1.0` (`0%` - `100%`). Once the maximum value reached, this signal stops triggering. |
 | `Floodgate.Height` | Triggers when floodgate changes its height, and returns the current height setting. The value ranges from `0.0` up to maximum height of the floodgate. |
 | `Inventory.InputGood.<GoodId>` | Returns the good amount stored as the building's inventory _input_. "InputGood" means it is the good that haulers and workers can bring into the building. It's usually an ingredient of a recipe or fuel. The `GoodId` part specifies which good is being checked. The goods must be defined in the building inventory at the moment of the script compilation or execution. Some buildings can have different goods in the inventory, based on the selection (e.g. tanks), so a successfully compiled script can fail in the future if the good selection has changed. The returned value ranges for 0 up to the maximum inventory capacity for the good. Note that for the same good the capacity can change based on the building's selection (e.g. different recipes in a workshop). |
 | `Inventory.OutputGood.<GoodId>` | Essentially, the same as `Inventory.InputGood`, but returns the good amount stored as the building's inventory _output_ (the product, if it is a workshop). In the stockpiles, all goods are treated as "output" even though they can also be brought in by the haulers. |
