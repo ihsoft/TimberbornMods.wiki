@@ -153,7 +153,7 @@ District signals are only available to the district buildings. That is, the buil
 
 - `(gt (sig Inventory.InputGood.Plank) 10000)`. Triggers each time when the inventory changes and has more than 100 items of Planks (`10000` in the script is `100` integer number).
 - `(eq (sig Inventory.OutputGood.Plank) 10000)`. Triggers when amount changes and the new value is exactly 100 items.
-- `(ge (sig StreamGauge.Contamination) 0). Triggers on every contamination change.
+- `(ge (sig StreamGauge.Contamination) 0)`. Triggers on every contamination change.
 - `(lt (sig StreamGauge.Contamination) 101). Fails to compile due to the maximum allowed value is `1.0`.
 </details>
 
