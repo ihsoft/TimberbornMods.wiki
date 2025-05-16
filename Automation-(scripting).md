@@ -107,12 +107,12 @@ Signal operator is written as: `(sig <NameOfTheSignal>)`. Signals never have arg
 
 Signals can return either _a number_ or _a string_ value, but the same signal never deals with the both types. The values are enforced at the compilation time and checked during the execution.
 
-- If the result is _string_, then the set of possible values is predetermined. And it is usually not too long.
+- If the result is _string_, then the set of possible values is predetermined. And it is usually not too big.
 - If the result is _number_, then the allowed range of values may be applied.
 
 ### Global signals
 
-Global signals happen at the level of the whole settlement. They don't depend on a building or district.
+Global signals happen at the level of the whole settlement. They don't depend on a building or a district.
 
 | Signal name      | Description |
 |------------------|-------------|
@@ -134,15 +134,15 @@ District signals are only available to the district buildings. That is, the buil
 | Signal name      | Description |
 |------------------|-------------|
 | `District.Bots` | Returns the number of bots in the district to which the building is connected. If the building is not connected to any district, then the result is `0`. The returned value must be positive. |
-| `District.Beavers` | returns the number of beavers, adults and kittens, in the district to which the building is connected. If the building is not connected to any district, then the result is `0`. The returned value must be positive. |
-| `District.NumberOfBeds` | returns number of sleeping places (beds) for the beavers, in the district to which the building is connected. If the building is not connected to any district, then the result is `0`. The returned value must be positive. |
+| `District.Beavers` | Returns the number of beavers, adults and kittens, in the district to which the building is connected. If the building is not connected to any district, then the result is `0`. The returned value must be positive. |
+| `District.NumberOfBeds` | Returns the number of sleeping places (beds) for the beavers, in the district to which the building is connected. If the building is not connected to any district, then the result is `0`. The returned value must be positive. |
 
 ### Building signals
 
 | Signal name      | Description |
 |------------------|-------------|
-| `Inventory.InputGood.<good_id>` | Returns the good amount stored as the building's inventory _input_. "InputGood" means it is the good that haulers and workers can bring into the building. It's usually an ingredient of a recipe or fuel. The `good_id` part specifies which good is being checked. The goods must be defined in the building inventory at the moment of the script compilation or execution. Some buildings can have different goods in the inventory, based on the selection (e.g. tanks), so a successfully compiled script can fail in the future if the good selection has changed. The returned value ranges for 0 up to the maximum inventory capacity for the good. Note that for the same good the capacity can change based on the building's selection (e.g. different recipes in a workshop). |
-| `Inventory.OutputGood.<good_id>` | Basically, the same as `Inventory.InputGood`, but returns the good amount stored as the building's inventory _output_ (the product, if it's a workshop). In the stockpiles, all goods are treated as "output" even though they can also be brought in by the haulers. |
+| `Inventory.InputGood.<GoodId>` | Returns the good amount stored as the building's inventory _input_. "InputGood" means it is the good that haulers and workers can bring into the building. It's usually an ingredient of a recipe or fuel. The `GoodId` part specifies which good is being checked. The goods must be defined in the building inventory at the moment of the script compilation or execution. Some buildings can have different goods in the inventory, based on the selection (e.g. tanks), so a successfully compiled script can fail in the future if the good selection has changed. The returned value ranges for 0 up to the maximum inventory capacity for the good. Note that for the same good the capacity can change based on the building's selection (e.g. different recipes in a workshop). |
+| `Inventory.OutputGood.<GoodId>` | Essentially, the same as `Inventory.InputGood`, but returns the good amount stored as the building's inventory _output_ (the product, if it is a workshop). In the stockpiles, all goods are treated as "output" even though they can also be brought in by the haulers. |
 
 <details>
 <summary>Examples</summary>
@@ -153,7 +153,7 @@ District signals are only available to the district buildings. That is, the buil
 
 ## Actions
 
-Action operator does the actual effect on the building. Its syntax: `(act <NameOfTheAction> arg1 arg2 ...)`. Some actions have arguments, and some don't. The action argument must be _a value operator_ (e.g. a constant or a signal). If the building doesn't have the relevant component(s), the parsing error is raised.
+Action operator does the actual effect on the building. Its syntax: `(act <NameOfTheAction> arg1 arg2 ...)`. Some actions have arguments, and some don't. The action argument must be _a value operator_ (e.g. a constant or a signal).
 
 | Action name      | Description |
 |------------------|-------------|
@@ -165,6 +165,7 @@ Action operator does the actual effect on the building. Its syntax: `(act <NameO
 
 <details>
 <summary>Examples</summary>
+
 - `(act Floodgate.SetHeight 123)`. Sets floodgate height to `1.23`, but only if the maximum height is 2 or higher. Otherwise, an error will be thrown.
 - `(act Floodgate.SetHeight (sig Signals.MyCustomSignal))`. Sets floodgate height to the current value of the custom signal `MyCustomSignal`. In this case, the range check cannot be done at parsing time, so the script will always compile, but it can fail in runtime.
 </details>
