@@ -170,6 +170,8 @@ District signals are only available to the district buildings. That is, the buil
 
 Action operator does the actual effect on the building. Its syntax: `(act <NameOfTheAction> arg1 arg2 ...)`. Some actions have arguments, and some don't. The action argument must be _a value operator_ (e.g. a constant or a signal).
 
+Normally, the action can be executed as many times as the condition got evaluated to true. However, in some scenario the action needs to be executed only once. In this case, add suffix `.Once` to the action name. The action will execute, and then the whole rule will be deleted.
+
 | Action name | Description |
 |-------------|-------------|
 | `Debug.LogStr`,`Debug.LogNum` | Accepts one argument of type _number_ or _string_, and writes it into the game logs. The string in the log will have a reference to the building type and location. This is a good way to test rules conditions without actual effects on the building. |
@@ -189,6 +191,7 @@ Action operator does the actual effect on the building. Its syntax: `(act <NameO
 - `(act Debug.LogNum (sig Floodgate.Height))`. Will log the current floodgate height.
 - `(act Floodgate.SetHeight 123)`. Sets floodgate height to `1.23`, but only if the maximum height is 2 or higher. Otherwise, an error will be thrown.
 - `(act Floodgate.SetHeight (sig Signals.MyCustomSignal))`. Sets floodgate height to the current value of the custom signal `MyCustomSignal`. In this case, the range check cannot be done at parsing time, so the script will always compile, but it can fail in runtime.
+- `(act Pausable.Pause.Once)`. Will pause the building and remove the rule.
 </details>
 
 __WARNING__. If you use a signal value as an argument, keep in mind that the action is __bound__ to the condition. If the condition didn't trigger, the action will not execute. That being said, if you use a signal as a value to the action, and need the action re-executed on the signal change, this signal must also be a part of the condition of the rule.
