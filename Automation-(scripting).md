@@ -92,7 +92,7 @@ These operators accept and return the numbers values.
 - `(max arg1 arg2 ...)`. Pick the maximum value in the set.
 - `(round arg1)` - rounds the value to the nearest int value.
 
-</details>
+<details>
 <summary>Examples</summary>
 
 - `(round (sub 100 40))`. Subtracts `0.4` from `1.0`, which gives the result `0.6`. Then, the result is rounded to the nearest integer: `1`. Thus, the result of this statement is value `100`.
