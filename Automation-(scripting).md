@@ -110,6 +110,8 @@ Signals can return either _a number_ or _a string_ value, but the same signal ne
 - If the result is _string_, then the set of possible values is predetermined. And it is usually not too big.
 - If the result is _number_, then the allowed range of values may be applied.
 
+Normally, signals are only executed on the finished buildings (the construction has completed). The conditions and actions can be assigned to an unfinished building, but the condition will not start executing until the state changes. However, there are some signals that are designed to trigger while the building is not yet finished. Such signals have string `OnUnfinished` in the name. Be careful when using them, since the action will execute at an unfinished building, which may result in to an unexpected behavior. For example, the `Pause` action on an unfinished building will pause the construction site, not the building.
+
 ### Global signals
 
 Global signals happen at the level of the whole settlement. They don't depend on a building or a district.
