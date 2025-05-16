@@ -212,7 +212,7 @@ Note that in difference to signals, the access operators will not notify the rel
 
 # Preprocessor
 
-The scripts can have statements that will be executed during parsing. The result of preprocessor statements will substitute the statement text. Then, the resulting expression will be parsed as usual. This semantics only makes sense in templates - the preprocessor statements are executed when the template is being applied to a building, so the building gets a customized script.
+The scripts can have statements that will be executed during parsing. The result of preprocessor statements will substitute the statement text. Then, the resulting expression will be parsed as usual. This semantics only makes sense in [templates](https://github.com/ihsoft/TimberbornMods/tree/main/ModsUnityProject/Assets/Mods/Automation/Data/Blueprints/Tools) - the preprocessor statements are executed when the template is being applied to a building, so the building gets a customized script.
 
 For example, `(act Floodgate.SetHeight {% (getnum Floodgate.MaxHeight) %})` will get transformed to `(act Floodgate.SetHeight 200)` on a floodgate of height `2.00`.
 
