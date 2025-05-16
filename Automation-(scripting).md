@@ -170,13 +170,17 @@ District signals are only available to the district buildings. That is, the buil
 
 Action operator does the actual effect on the building. Its syntax: `(act <NameOfTheAction> arg1 arg2 ...)`. Some actions have arguments, and some don't. The action argument must be _a value operator_ (e.g. a constant or a signal).
 
-| Action name      | Description |
-|------------------|-------------|
-| `Debug.LogStr` | Accepts exactly only _string_ value argument. It will be written to the game's logs. |
-| `Debug.LogNum` | The same as above, but it expects a number argument. |
-| `Pausable.Pause`, `Pausable.Unpause` | Pauses or resumes the building. |
-| `Inventory.StartEmptying`, `Inventory.StopEmptying` | Enables or disables "emptying" mode on the storage. In the game, this mode is intended to be used on the stockpiles only. However, many other buildings have it, and the mode can be activated on them.<br><br>_Be careful!_ This mode instructs the workers to remove __all__ goods from the building, even if they are ingredients of a workshop recipe. |
-| `Floodgate.SetHeight` | Sets the floodgate to the specified value. The only argument of the action is the desired flood gate height. It must be a positive number thats is less or equal to the maximum flood gate height. |
+| Action name | Description |
+|-------------|-------------|
+| `Debug.LogStr`,`Debug.LogNum` | Accepts one argument of type _number_ or _string_, and writes it into the game logs. This is a good way to test rules conditions without actual effects on the building. |
+| `Pausable.Pause`, `Pausable.Unpause` | Pauses or resumes the building. If applied on an unfinished building, then the constructions site will be paused/resomed. 
+| `Dynamite.Detonate` | Detonates the dynamite. If will ensure there are no beavers or bots in 5x5 area around the dynamite. However, the nearby dynamites can automatically trigger, and for them no checking will be done. |
+| `Dynamite.DetonateAndRepeat` | Same as above, but once the dynamite exploded, a new dynamite is placed at the same location. The only argument of this action is an _integer_ number that tells how many times to repeat the place operation. |
+| `Floodgate.SetHeight` | Sets the floodgate to the specified value. The only argument of the action is the desired floodgate height. It must be a positive number thats is less or equal to the maximum flood gate height. |
+| `FlowControl.Open`, `FlowControl.Close` | Opens or closes the water flow on the buildings that support it. As of `v2.1.1` only two buildings do: Sluice and Badwater Dome. |
+| `Inventory.StartEmptying`, `Inventory.StopEmptying` | Enables or disables "emptying" mode on the storage. In the game, this mode is intended to be used on the stockpiles only. However, many other buildings support it, and the mode can be activated on them.<br><br>_Be careful!_ This mode instructs the workers to remove __all goods__ from the building, even if they are ingredients of a workshop recipe. |
+| `Prioritizable.SetHaulers`, `Prioritizable.ResetHaulers` | Sets or resets the building's mode "Prioritize building by haulers". This action will successfully set the mode even if there is no Hauling Post in the district yet. The setting will take effect when the post is built. |
+| `Signals.Set` | Sets a custom signal value. The signal with relevant name will trigger and conditions on the other buildings will be able to react. It's a way how one building can execute its rules based on the values in another building. The action accepts two arguments:<br><br>- one<br>- two |
 
 <details>
 <summary>Examples</summary>
