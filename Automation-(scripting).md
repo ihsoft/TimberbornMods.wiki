@@ -170,7 +170,7 @@ District signals are only available to the district buildings. That is, the buil
 
 Action operator does the actual effect on the building. Its syntax: `(act <NameOfTheAction> arg1 arg2 ...)`. Some actions have arguments, and some don't. The action argument must be _a value operator_ (e.g. a constant or a signal).
 
-Normally, the action can be executed as many times as the condition got evaluated to true. However, in some scenario the action needs to be executed only once. In this case, add suffix `.Once` to the action name. The action will execute, and then the whole rule will be deleted.
+Normally, the action need to be executed as many times as the condition gets evaluated to true. However, in some scenario the action needs to be executed only once, and stop affected the building after that. It can be achieved by making the condition more complex, or a special mechanism can be used: "run once". To use it, add suffix `.Once` to the action name. The action will execute, and then the whole rule will be deleted.
 
 | Action name | Description |
 |-------------|-------------|
