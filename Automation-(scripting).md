@@ -116,8 +116,8 @@ Global signals happen at the level of the whole settlement. They don't depend on
 
 | Signal name      | Description |
 |------------------|-------------|
-| `Weather.Season` | Returns the current weather season as a string. The possible values are: "drought", "badtide", and "temperate". |
 | `Signals.<CustomSignalName>` | Returns the value of the custom signal name "CustomSignalName". Only numbers can be returned and the value range checking is not applied to such signals. |
+| `Weather.Season` | Returns the current weather season as a string. The possible values are: "drought", "badtide", and "temperate". |
 
 <details>
 <summary>Examples</summary>
@@ -131,24 +131,30 @@ number).
 
 District signals are only available to the district buildings. That is, the building that require a connection to the district center (with the road).
 
-| Signal name      | Description |
-|------------------|-------------|
+| Signal name | Description |
+|-------------|-------------|
 | `District.Bots` | Returns the number of bots in the district to which the building is connected. If the building is not connected to any district, then the result is `0`. The returned value must be positive. |
 | `District.Beavers` | Returns the number of beavers, adults and kittens, in the district to which the building is connected. If the building is not connected to any district, then the result is `0`. The returned value must be positive. |
 | `District.NumberOfBeds` | Returns the number of sleeping places (beds) for the beavers, in the district to which the building is connected. If the building is not connected to any district, then the result is `0`. The returned value must be positive. |
 
 ### Building signals
 
-| Signal name      | Description |
-|------------------|-------------|
+| Signal name | Description |
+|-------------|-------------|
+| `Constructable.OnUnfinished.State` | Triggers when the building construction has complete. While the construction is in progress, the value of this signal is an empty string, and it's not triggering (obviously). When the construction is done, the value becomes "finished". This transition can happen only in in lifetime of a building. |
+| Constructable.OnUnfinished.Progress | Triggers when the construction progress advances, and returns the current progress as percentile: `0.0` - `1.0` (`0%` - `100%`). Once the maximum value reaches, this sigal stops triggering. |
+| `Floodgate.Height` | Triggers when floodgate changes its height, and returns the current height setting. The value ranges from `0.0` up to maximum height of the floodgate. |
 | `Inventory.InputGood.<GoodId>` | Returns the good amount stored as the building's inventory _input_. "InputGood" means it is the good that haulers and workers can bring into the building. It's usually an ingredient of a recipe or fuel. The `GoodId` part specifies which good is being checked. The goods must be defined in the building inventory at the moment of the script compilation or execution. Some buildings can have different goods in the inventory, based on the selection (e.g. tanks), so a successfully compiled script can fail in the future if the good selection has changed. The returned value ranges for 0 up to the maximum inventory capacity for the good. Note that for the same good the capacity can change based on the building's selection (e.g. different recipes in a workshop). |
 | `Inventory.OutputGood.<GoodId>` | Essentially, the same as `Inventory.InputGood`, but returns the good amount stored as the building's inventory _output_ (the product, if it is a workshop). In the stockpiles, all goods are treated as "output" even though they can also be brought in by the haulers. |
+| `StreamGauge.Depth`, `StreamGauge.Current`, `StreamGauge.Contamination` | Trigger when the relevant stream gauge stat changes. Contamination is a percentile value that ranges `0.0` - `1.0`. The stats are represented with positive floats: `0.0` and above. |
 
 <details>
 <summary>Examples</summary>
 
 - `(gt (sig Inventory.InputGood.Plank) 10000)`. Triggers each time when the inventory changes and has more than 100 items of Planks (`10000` in the script is `100` integer number).
 - `(eq (sig Inventory.OutputGood.Plank) 10000)`. Triggers when amount changes and the new value is exactly 100 items.
+- `(ge (sig StreamGauge.Contamination) 0). Triggers on every contamination change.
+- `(lt (sig StreamGauge.Contamination) 101). Fails to compile due to the maximum allowed value is `1.0`.
 </details>
 
 ## Actions
