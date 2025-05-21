@@ -118,7 +118,7 @@ Global signals happen at the level of the whole settlement. They don't depend on
 
 | Signal name                  | Description                                                                                                                                                                                                   |
 |------------------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `Signals.<CustomSignalName>` | Triggers when action `Signals.Set` is executed (see above). Returns the value of custom signal `<CustomSignalName>`. Only numbers can be returned and the value range checking is not applied to such values. |
+| `Signals.<CustomSignalName>` | Triggers when action `Signals.Set` is executed (see below). Returns the value of custom signal `<CustomSignalName>`. Only numbers can be returned and the value range checking is not applied to such values. |
 | `Weather.Season`             | Triggers when the weather season changes and returns a string that represents the current season. The allowed values are: "drought", "badtide", and "temperate".                                              |
 
 <details>
@@ -127,6 +127,22 @@ Global signals happen at the level of the whole settlement. They don't depend on
 - `(eq (sig Weather.Season) 'drought')`. Triggers when the weather season changes to Drought.
 - `(ne (sig Weather.Season) 'badtide')`. Triggers when the weather season changes and the new season is not Badtide.
 </details>
+
+#### Custom signals concept
+
+Custom signals are a way to pass data between buildings to construct rules that depend on different buildings. In difference to the regular signals, the script triggers the custom signals via action `Signals.Set`. You can create a custom signal on any building (or multiple!), and then use it in the conditions and actions of the same or other buildings.
+
+Example:
+1. On a stream gauge you can create a custom signal `WaterLevel` that will be set to the current water level:
+
+   _If_ `(ge (sig StreamGauge.Depth) 0)`, _then_ `(act Signals.Set 'WaterLevel' (sig StreamGauge.Depth))`
+2. On a pausable building (just an example), you can pause it if the water level is too high:
+
+   _If_ `(ge (sig Signals.WaterLevel) 100)`, _then_ `(act Pausable.Pause)`
+
+To learn how it may work in the game, try the "Signals templates."
+
+![image](https://raw.githubusercontent.com/ihsoft/TimberbornMods/refs/heads/main/Automation/workshop/Slideshow/SignalsMenuDemo.jpg)
 
 ### District scoped signals
 
@@ -206,7 +222,7 @@ These operators get data from the actual game components, assigned to the buildi
 
 The both operators have an extended meaning and calling syntax to access collections:
 
-- `(getnum ComponentName.ListPropertyName)` | Returns the number of elements in the collection. |
+- `(getnum ComponentName.ListPropertyName)` returns the number of elements in the collection.
 - `(getnum ComponentName.ListPropertyName 2)` returns the third element of the collection (zero-based indexes). If there aren't enough elements, then error is raised.
 
 Note that in difference to signals, the access operators will not notify the related condition about the property value change.
