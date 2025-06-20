@@ -144,6 +144,26 @@ To learn how it may work in the game, try the "Signals templates."
 
 ![image](https://raw.githubusercontent.com/ihsoft/TimberbornMods/refs/heads/main/Automation/workshop/Slideshow/SignalsMenuDemo.jpg)
 
+#### Custom signals aggregation
+
+The custom signals can be aggregated via name suffixes: `.Min`, `.Max`, `.Sum`, `.Avg`, and `.Count`. The aggregation is done over all the buildings that have the signal with the same name. The aggregation is only available for numeric values. The same building can emit the same signal multiple times, but for the aggregation only the last value is used.
+
+| Aggregator suffix                  | Description                                                                                                                                                                |
+|------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `Signals.<CustomSignalName>.Min`   | Returns the minimum value of the custom signal `<CustomSignalName>` among all the buildings that set this signal. If no building has the signal, then the result is `0`.   |
+| `Sginals.<CustomSignalName>.Max`   | Returns the maximum value of the custom signal `<CustomSignalName>` among all the buildings that set this signal. If no building has the signal, then the result is `0`.   |
+| `Signals.<CustomSignalName>.Sum`   | Returns the sum of all the custom signal `<CustomSignalName>` values among all the buildings that set this signal. If no building has the signal, then the result is `0`.  |
+| `Signals.<CustomSignalName>.Avg`   | Returns the average value of the custom signal `<CustomSignalName>` among all the buildings that set this signal. If no building has the signal, then the result is `0`.   |
+| `Signals.<CustomSignalName>.Count` | Returns the number of buildings that set the custom signal `<CustomSignalName>`. The value is a positive _integer_. If no building has the signal, then the result is `0`. |
+
+<details>
+<summary>Examples</summary>
+
+- `(eq (sig Signals.MyCustomSignal.Min) 100)`. Triggers when the minimum value of the custom signal `MyCustomSignal` is exactly `1`.
+- `(gt (sig Signals.MyCustomSignal.Max) 1000)`. Triggers when the maximum value of the custom signal `MyCustomSignal` is greater than `10`.
+- `(eq (sig Signals.MyCustomSignal.Count) 200)`. Triggers if there are two buildings that _can_ set signal `MyCustomSignal`. The rules on those buildings don't need to actually set the signal, but they must have the action `Signals.Set` in their script. If no building can set the signal, then the result is `0`, and the condition will not trigger.
+</details>
+
 ### District scoped signals
 
 District signals are only available to the district buildings. That is, the building that require a connection to the district center (with the road).
