@@ -1,6 +1,6 @@
 _NOTE_. This document is updated occasionally as the new features are being introduced into the mod. However, the documentation is always a bit behind and the newest features may not be captured yet. To learn all the freshest features, try applying all the templates in the game and check the created rules via the rules editor dialog.
 
-This document was last updated for version [`2.2.0`](https://github.com/ihsoft/TimberbornMods/blob/main/Automation/CHANGELOG.md#v220-20-may-2025) on `5/20/2025`.
+This document was last updated for version [`2.5.8`](https://github.com/ihsoft/TimberbornMods/blob/main/Automation/CHANGELOG.md#v258-june-18th-2025) on `6/19/2025`.
 
 # Overview
 
