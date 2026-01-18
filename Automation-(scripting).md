@@ -85,7 +85,7 @@ The following comparison operators are supported:
 <details>
 <summary>Examples</summary>
 
-NOTE. All numeric values in scripts are _real numbers_, but their precision is limited to two digits after the decimal point. This may have side effects that you do not expect.
+_NOTE_. All numeric values in scripts are _real numbers_, but their precision is limited to two digits after the decimal point. This may have side effects that you do not expect.
 
 - `1.23 == 123/100` evaluates to `true`.
 - `1.24 == 123/100` evaluates to `false`.
