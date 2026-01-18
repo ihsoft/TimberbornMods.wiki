@@ -297,6 +297,19 @@ These operators get data from the actual game components (C# classes), assigned 
 
 Note that in difference to signals, the access operators will __not__ notify the related condition about the property value change. Always use them in conjunction with signals.
 
+## Some useful components and their properties
+
+Below are the typical components and their properties that you may want to access. It's not the complete list!
+
+- `BatteryController.Charge` - the current charge level of a gravity battery.
+- `Floodgate.MaxHeight` - the maximum height of the floodgate.
+- `Inventory.Capacity` - the _total_ capacity of the building inventory. If inventory allows more than one good, the capacity will be a multiple of the number of the goods and their capacities.
+- `Inventory.InputGoods` - the full list of good IDs that the inventory can take (input).
+- `Inventory.OutputGoods` - the full list of good IDs that the inventory can give (output).
+- `SingleGoodAllower.AllowedGood` - the single good that is allowed on the building. It's usually a stockpile building.
+- `SingleGoodAllower.HasAllowedGood` - tells if the building has any good selected for the storage. In the component, the value is boolean, but in the script it is numeric: 0 => `false`; anything else => `true`.
+- `Workplace.MaxWorkers` - the maximum number of workers that can work on the building.
+
 # Preprocessor
 
 The scripts can have statements that will be executed during parsing. The result of preprocessor statements will substitute the statement text. Then, the resulting expression will be parsed as usual. This semantics only makes sense in the [template blueprints](https://github.com/ihsoft/TimberbornMods/tree/main/ModsUnityProject/Assets/Mods/Automation/Data/Blueprints/Tools) — the preprocessor statements are executed when the template is being applied to a building, so the building gets a customized script.
