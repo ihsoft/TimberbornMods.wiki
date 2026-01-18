@@ -309,5 +309,5 @@ Preprocessor statements can also be logical operators. In this case, the result 
 <summary>Examples</summary>
 
 - Expression `(act Floodgate.SetHeight {% (getvalue Floodgate.MaxHeight) %})` will get transformed to `(act Floodgate.SetHeight 200)` on a floodgate of height `2.00`.
-- Precondition `{% (ge (getnum Floodgate.MaxHeight) 200) %}(act Floodgate.SetHeight 200)` will be rejected on floodgates that have max height less than 2.
+- Precondition `{% (ge (getvalue Floodgate.MaxHeight) 200) %}(act Floodgate.SetHeight 200)` will be rejected on floodgates that have max height less than 2.
 </details>
