@@ -301,8 +301,13 @@ Note that in difference to signals, the access operators will __not__ notify the
 
 The scripts can have statements that will be executed during parsing. The result of preprocessor statements will substitute the statement text. Then, the resulting expression will be parsed as usual. This semantics only makes sense in the [template blueprints](https://github.com/ihsoft/TimberbornMods/tree/main/ModsUnityProject/Assets/Mods/Automation/Data/Blueprints/Tools) — the preprocessor statements are executed when the template is being applied to a building, so the building gets a customized script.
 
-For example, `(act Floodgate.SetHeight {% (getvalue Floodgate.MaxHeight) %})` will get transformed to `(act Floodgate.SetHeight 200)` on a floodgate of height `2.00`.
+The preprocessor statements are wrapped in tags `{%` and `%}`. They cannot be nested. Anything inside the tags will be attempted to be parsed and executed as the Lisp script. Python syntax is _not_ supported in preprocessor. Even with the syntax override prefix (it only works in UI editor).
 
-Preprocessor statements can also be logical operators. In this case, the result of preprocessing is always an empty string, but the expression is required to evaluate to `true`. If not, then an error will be raised, and the rule will not be allowed to be applied to the building. For example, `{% (ge (getnum Floodgate.MaxHeight) 200) %}(act Floodgate.SetHeight 200)` will be rejected on floodgates that have max height less than 2.
+Preprocessor statements can also be logical operators. In this case, the result of preprocessing is always an empty string, but the expression is required to evaluate to `true`. If not, then an error will be raised, and the rule will not be allowed to be applied to the building.
 
-_NOTE_. Preprocessor syntax must match the syntax of the owner rule (Python or Lisp).
+<details>
+<summary>Examples</summary>
+
+- Expression `(act Floodgate.SetHeight {% (getvalue Floodgate.MaxHeight) %})` will get transformed to `(act Floodgate.SetHeight 200)` on a floodgate of height `2.00`.
+- Precondition `{% (ge (getnum Floodgate.MaxHeight) 200) %}(act Floodgate.SetHeight 200)` will be rejected on floodgates that have max height less than 2.
+</details>
