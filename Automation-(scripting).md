@@ -18,7 +18,7 @@ The first kind is made for very specific purposes and should be considered "inte
 
 When creating scripts manually, ensure the script is compatible with the target building type, or it will fail to compile. Scripts can be created via the visual constructor or written manually for complex logic in the Rules Editor.
 
-![image](https://github.com/user-attachments/assets/8d991411-7604-4aab-bf39-7df532e1a257)
+<img width="905" height="750" alt="image" src="https://github.com/user-attachments/assets/178d42eb-2017-4be8-b692-8149bbf3e56a" />
 
 # Script Syntax
 
