@@ -162,6 +162,7 @@ Global signals happen at the level of the whole settlement. They don't depend on
 
 | Signal name                  | Description                                                                                                                                                                                                     |
 |------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `Debug.Ticker`               | Triggers on every game tick and returns a monotonically increasing numeric value. The game must be unpaused. A higher game speed results in a higher rate of signal triggering.                                 |
 | `Signals.<CustomSignalName>` | Triggers when action `Signals.Set()` is executed (see below). Returns the value of custom signal `<CustomSignalName>`. Only numbers can be returned and the value range checking is not applied to such values. |
 | `Weather.Season`             | Triggers when the weather season changes and returns a string that represents the current season. The allowed values are: "DroughtWeather", "BadtideWeather", and "TemperateWeather".                           |
 
