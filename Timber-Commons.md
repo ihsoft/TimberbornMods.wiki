@@ -55,7 +55,7 @@ them are active whenever the tower irrigates.
 ## Blueprint example (Timberborn 1.1)
 
 For a complete blueprint-shaped JSON document, see
-[`ExampleIrrigationTower.Folktails.blueprint.json`](examples/ExampleIrrigationTower.Folktails.blueprint.json).
+[`ExampleIrrigationTower.Folktails.blueprint.json`](https://raw.githubusercontent.com/wiki/ihsoft/TimberbornMods/examples/ExampleIrrigationTower.Folktails.blueprint.json).
 
 The full example targets Timberborn 1.1 and TimberCommons 1.16.0. Replace the template name, localization keys, icon,
 model path, costs, tool group, and numbers with your own values, then validate the blueprint in the target game version.

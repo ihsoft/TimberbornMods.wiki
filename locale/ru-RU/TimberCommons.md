@@ -55,7 +55,7 @@ TimberCommons предоставляет переиспользуемые ком
 ## Пример блюпринта (Timberborn 1.1)
 
 Полный JSON-документ в форме blueprint можно посмотреть здесь:
-[`ExampleIrrigationTower.Folktails.blueprint.json`](../../examples/ExampleIrrigationTower.Folktails.blueprint.json).
+[`ExampleIrrigationTower.Folktails.blueprint.json`](https://raw.githubusercontent.com/wiki/ihsoft/TimberbornMods/examples/ExampleIrrigationTower.Folktails.blueprint.json).
 
 Полный пример рассчитан на Timberborn 1.1 и TimberCommons 1.16.0. Замените template name, ключи локализации, icon, путь
 к модели, стоимость, tool group и числовые значения на свои, а затем проверьте blueprint в целевой версии игры.
