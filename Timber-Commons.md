@@ -52,6 +52,46 @@ Required components:
 The tower consumes goods only while it has reachable tiles. If the building also has range-effect components, all of
 them are active whenever the tower irrigates.
 
+## Blueprint example (Timberborn 1.1)
+
+For a complete blueprint-shaped JSON document, see
+[`ExampleIrrigationTower.Folktails.blueprint.json`](examples/ExampleIrrigationTower.Folktails.blueprint.json).
+
+The full example targets Timberborn 1.1 and TimberCommons 1.16.0. Replace the template name, localization keys, icon,
+model path, costs, tool group, and numbers with your own values, then validate the blueprint in the target game version.
+
+The TimberCommons-specific part is small:
+
+```json
+{
+  "GoodConsumingBuildingSpec": {
+    "FullInventoryWorkHours": 24,
+    "ConsumedGoods": [
+      {
+        "GoodId": "Water",
+        "GoodPerHour": 1.0
+      }
+    ]
+  },
+  "GoodConsumingIrrigationTowerSpec": {
+    "IrrigationRange": 8,
+    "IrrigateFromGroundTilesOnly": true
+  }
+}
+```
+
+* `GoodConsumingBuildingSpec` tells the game which good the building consumes.
+* `GoodConsumingIrrigationTowerSpec` turns the building into an irrigation tower and defines its range.
+
+The rest of the full blueprint is ordinary Timberborn building structure: placement, block shape, label, driveway,
+access point, visual model, and colliders.
+
+For Timberborn 1.1, `DrivewayModelsSpec` is the root blueprint spec for driveway models, and individual driveway entries
+go into its `Driveways` array. Do not use `DrivewayModelSpec` as a root spec in Timberborn 1.1 blueprints.
+
+For Timberborn 1.0, validate the same idea against Timberborn 1.0 game assets before publishing. Blueprint root specs
+can differ between game versions, and a key that is valid in one version may fail in another.
+
 ## Recipe-based tower
 
 Use `ManufactoryIrrigationTower` when the building should consume different ingredient sets through recipes.

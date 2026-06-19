@@ -52,6 +52,46 @@ TimberCommons предоставляет переиспользуемые ком
 Башня потребляет товары только пока у нее есть достижимые клетки. Если на здании также есть компоненты range-effect,
 все они активны, когда башня орошает.
 
+## Пример блюпринта (Timberborn 1.1)
+
+Полный JSON-документ в форме blueprint можно посмотреть здесь:
+[`ExampleIrrigationTower.Folktails.blueprint.json`](../../examples/ExampleIrrigationTower.Folktails.blueprint.json).
+
+Полный пример рассчитан на Timberborn 1.1 и TimberCommons 1.16.0. Замените template name, ключи локализации, icon, путь
+к модели, стоимость, tool group и числовые значения на свои, а затем проверьте blueprint в целевой версии игры.
+
+Специфичная для TimberCommons часть маленькая:
+
+```json
+{
+  "GoodConsumingBuildingSpec": {
+    "FullInventoryWorkHours": 24,
+    "ConsumedGoods": [
+      {
+        "GoodId": "Water",
+        "GoodPerHour": 1.0
+      }
+    ]
+  },
+  "GoodConsumingIrrigationTowerSpec": {
+    "IrrigationRange": 8,
+    "IrrigateFromGroundTilesOnly": true
+  }
+}
+```
+
+* `GoodConsumingBuildingSpec` говорит игре, какой товар потребляет здание.
+* `GoodConsumingIrrigationTowerSpec` превращает здание в ирригационную башню и задает ее дальность.
+
+Остальная часть полного blueprint - обычная структура здания Timberborn: размещение, форма блоков, подпись, driveway,
+точка доступа, визуальная модель и коллайдеры.
+
+Для Timberborn 1.1 `DrivewayModelsSpec` является root spec для моделей driveway, а отдельные записи driveway помещаются
+в массив `Driveways`. Не используйте `DrivewayModelSpec` как root spec в блюпринтах Timberborn 1.1.
+
+Для Timberborn 1.0 проверяйте эту же идею по игровым ассетам Timberborn 1.0 перед публикацией. Root specs блюпринтов
+могут отличаться между версиями игры, и ключ, допустимый в одной версии, может падать в другой.
+
 ## Башня на основе рецептов
 
 Используйте `ManufactoryIrrigationTower`, когда здание должно потреблять разные наборы ингредиентов через рецепты.
