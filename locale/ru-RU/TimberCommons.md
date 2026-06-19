@@ -1,41 +1,146 @@
-**На русском языке эта странциа пока не доступна, но будет.**
+# Обзор
 
-# Overview
+TimberCommons предоставляет переиспользуемые компоненты ирригационных башен для блюпринтов зданий. Мод может
+использовать эти компоненты, чтобы создавать собственные здания, которые орошают ближайшую местность и при желании
+применяют эффекты к растениям или загрязнению в активной зоне.
 
-This mod allows other mods to create custom buildings that add, drop or move water.
+Большинству авторов блюпринтов нужны только следующие разделы. Низкоуровневые точки расширения для C# описаны в конце
+страницы.
 
-## Water simulation extension
+## Создание ирригационной башни
 
-A universal utility class that injects itself into the game's water simulation layer and runs custom water moving logic inside the main physics thread.
+Есть два готовых компонента башен:
 
-The custom behavior is described via [`WaterMover`](https://github.com/ihsoft/TimberbornMods/blob/main/TimberCommons/WaterService/DirectWaterServiceAccessor.cs). Add an instance to the `DirectWaterServiceAccessor` and the logic will start affecting the water flow. Read more info in the relevant xml docs.
+* [`GoodConsumingIrrigationTower`](https://github.com/ihsoft/TimberbornMods/blob/main/TimberCommons/IrrigationSystem/GoodConsumingIrrigationTower.cs)
+  для простой башни, работающей на одном потребляемом товаре, обычно воде.
+* [`ManufactoryIrrigationTower`](https://github.com/ihsoft/TimberbornMods/blob/main/TimberCommons/IrrigationSystem/ManufactoryIrrigationTower.cs)
+  для башни на основе рецептов, которая потребляет ингредиенты через стандартную логику manufactory.
 
-The mover can be setup in three modes:
+Оба типа башен орошают клетки вокруг здания, пока здание активно. Настроенное потребление или длительность рецепта
+должны описывать полное покрытие; TimberCommons масштабирует фактическое потребление по реально покрытой площади.
 
-* _Water dump_. It will be dropping the specified amounts of water at the output tile.
-* _Water consumer_. It will be taking the specified amounts of water from the input tile.
-* _Water mover_. It will be taking water from the input and dropping it at the output. Based on the settings, it can simulate a free water flow (valve mode) or forcibly move water, regardless to the level differences (pump mode).
+## Общие поля башни
 
-See example of the usage in the [`WaterVlave`](https://github.com/ihsoft/TimberbornMods/blob/main/TimberCommons/WaterValveComponent/WaterValve.cs) component that implements a configurable one way water valve.
+Обе спецификации башен используют эти поля:
 
-## Water valve
+* `IrrigationRange` - максимальная дальность орошения от фундамента здания.
+* `IrrigateFromGroundTilesOnly` - необязательное поле, по умолчанию `true`. Если включено, башня начинает поиск зоны
+  только от блоков фундамента, помеченных как ground-only.
 
-A Unity component that can be used to build a building prefab for one way water valve. This valve only moves water if the water level at the output is lower than the level at the input. Extra limits can be specified.
+Полезные детали зоны для авторов блюпринтов:
 
-![image](https://github.com/ihsoft/TimberbornMods/assets/7295777/51f88eef-7234-4c10-845c-f3aafdd6a9b3)
+* Дальность считается от фундамента здания, а не от одной центральной клетки.
+* Затрагиваемые клетки должны быть связаны с башней и находиться на уровне земли башни.
+* Препятствия местности и full-moisture barriers могут блокировать зону.
+* Эффективность здания может уменьшать активную дальность.
 
-* _Show UI panel_. If set to _false_, then no UI will be presented if the valve building is selected.
-* _Input coordinates_. Relative coordinates of the tile to get the water from.
-* _Output coordinates_. Relative coordinates of the tile to drop the water at.
-* _Water flow per second_. Maximum allowed flow of moving water in "cubic metres per second" units.
-* _Can change flow in game_. If set to _true_ and the UI panel is allowed, the players can select the valve and adjust the flow rate during the game.
-* _Minimum in game flow_. If flow rate is allowed to be changed in game, then this value specifies the lower boundary. The upper boundary will be "Water flow per second".
-* _Minimum water level at intake_. Relative water depth below which the water must not be taken. The level is measured relative to the building's base Z. The value will be disregarded if it's zero or negative. _See notes below_.
-* _Maximum water level at outtake_. Relative water depth above which the water must not be dumped.  The level is measured relative to the building's base Z. The value will be disregarded if it's zero or negative. _See notes below_.
-* _Allow disabling output level check_. If set to _true_, then players will be able to disable output level check during the game via UI panel.
+## Простая башня с потреблением товара
 
-_NOTES_. If both the minimum and maximum levels are not provided, then the valve will completely ignore its Z position and will only work with the absolute water heights on the 2D water map. This may be handy in some cases, but for a regular valve is unlikely a desirable behavior. If you don't want this behavior, but also don't want to define any input/output limits, just set the minimum level to a value close to zero, but not zero (like `0.0001`).
+Используйте `GoodConsumingIrrigationTower`, когда здание должно потреблять ровно один товар.
 
-## Irrigation towers
+Обязательные компоненты:
 
-This content is coming soon...
+* `GoodConsumingBuilding`
+* `GoodConsumingBuildingSpec` с ровно одним `ConsumedGoodSpec`
+* `GoodConsumingIrrigationTowerSpec`
+
+Поля `GoodConsumingIrrigationTowerSpec`:
+
+* `IrrigationRange`
+* `IrrigateFromGroundTilesOnly`
+
+Башня потребляет товары только пока у нее есть достижимые клетки. Если на здании также есть компоненты range-effect,
+все они активны, когда башня орошает.
+
+## Башня на основе рецептов
+
+Используйте `ManufactoryIrrigationTower`, когда здание должно потреблять разные наборы ингредиентов через рецепты.
+
+Обязательные компоненты:
+
+* `Manufactory`
+* `ManufactorySpec`
+* `ManufactoryIrrigationTowerSpec`
+
+Не настраивайте другой production executor, например workplace или production increaser. Башня сама управляет
+производством manufactory.
+
+Поля `ManufactoryIrrigationTowerSpec`:
+
+* `IrrigationRange`
+* `IrrigateFromGroundTilesOnly`
+* `Effects` - необязательные сопоставления рецептов и групп эффектов в формате `<recipe id>=<effect group>`.
+
+Пример:
+
+```text
+Water=NormalIrrigation
+Fertilizer=GrowthBoost
+```
+
+Башня орошает, пока manufactory не заблокирована и готова производить. Если настроены `Effects`, активны только
+range effects, соответствующие группе эффекта текущего рецепта.
+
+## Встроенные range effects
+
+Range effects - это необязательные компоненты, которые можно добавить на prefab ирригационной башни.
+
+### Изменение роста растений
+
+[`ModifyGrowableGrowthRangeEffect`](https://github.com/ihsoft/TimberbornMods/blob/main/TimberCommons/IrrigationSystem/ModifyGrowableGrowthRangeEffect.cs)
+изменяет скорость роста растений в активной зоне.
+
+Поля `ModifyGrowableGrowthRangeEffectSpec`:
+
+* `EffectGroup` - имя группы, используемое `ManufactoryIrrigationTower`. `GoodConsumingIrrigationTower` его игнорирует.
+* `GrowthRateModifier` - относительный модификатор в процентах. Например, `15.5` означает +15.5%, а `-8.5` означает
+  -8.5%.
+* `ComponentsFilter` - необязательные полные имена типов компонентов. Если список задан, растение подходит, когда у
+  него есть любой из перечисленных компонентов.
+* `PrefabNamesFilter` - необязательные точные имена prefab.
+
+Когда несколько эффектов роста пересекаются, модификаторы не складываются простой суммой. Итоговый результат использует
+лучший положительный booster и худший отрицательный moderator.
+
+### Блокировка загрязнения
+
+[`BlockContaminationRangeEffect`](https://github.com/ihsoft/TimberbornMods/blob/main/TimberCommons/IrrigationSystem/BlockContaminationRangeEffect.cs)
+блокирует загрязнение в активной зоне.
+
+Поля `BlockContaminationRangeEffectSpec`:
+
+* `EffectGroup` - имя группы, используемое `ManufactoryIrrigationTower`. `GoodConsumingIrrigationTower` его игнорирует.
+
+Пересекающиеся зоны блокировки загрязнения отслеживаются независимо, поэтому удаление одного эффекта не снимает защиту,
+которую дает другой активный эффект.
+
+## Чеклист
+
+Для нового блюпринта башни:
+
+* Выберите `GoodConsumingIrrigationTower` для одного потребляемого товара или `ManufactoryIrrigationTower` для рецептов.
+* Добавьте соответствующий компонент здания Timberborn и его спецификацию.
+* Задайте `IrrigationRange`.
+* Настройте потребление или рецепты для полного покрытия.
+* Добавьте встроенные range effects, если башня должна делать что-то кроме орошения.
+* Для башен на основе рецептов сопоставьте id рецептов с группами эффектов через `Effects`.
+
+## Точки расширения C#
+
+Моды, которым нужно собственное поведение в зоне действия, могут реализовать
+[`IRangeEffect`](https://github.com/ihsoft/TimberbornMods/blob/main/TimberCommons/IrrigationSystem/IRangeEffect.cs).
+
+```csharp
+public interface IRangeEffect {
+  public string EffectGroup { get; }
+  public void ApplyEffect(HashSet<Vector3Int> tiles);
+  public void ResetEffect();
+}
+```
+
+`ApplyEffect` получает текущие достижимые клетки. `ResetEffect` должен отменить все, что сделал последний вызов
+`ApplyEffect`. Компоненты башни могут вызывать эти методы повторно при изменении покрытия, рецепта, местности,
+барьеров или состояния здания.
+
+Для более глубокой интеграции наследуйтесь от `IrrigationTower` только если готовые компоненты башен не подходят к
+модели здания.

@@ -1,39 +1,144 @@
 # Overview
 
-This mod allows other mods to create custom buildings that add, drop or move water.
+TimberCommons provides reusable irrigation tower components for building blueprints. A mod can use these components to
+create custom buildings that irrigate nearby terrain and optionally apply effects to growables or contamination in the
+active range.
 
-## Water simulation extension
+Most blueprint authors only need the sections below. The lower-level C# extension points are described at the end of
+the page.
 
-A universal utility class that injects itself into the game's water simulation layer and runs custom water moving logic inside the main physics thread.
+## Building an irrigation tower
 
-The custom behavior is described via [`WaterMover`](https://github.com/ihsoft/TimberbornMods/blob/main/TimberCommons/WaterService/DirectWaterServiceAccessor.cs). Add an instance to the `DirectWaterServiceAccessor` and the logic will start affecting the water flow. Read more info in the relevant xml docs.
+There are two ready-to-use tower components:
 
-The mover can be setup in three modes:
+* [`GoodConsumingIrrigationTower`](https://github.com/ihsoft/TimberbornMods/blob/main/TimberCommons/IrrigationSystem/GoodConsumingIrrigationTower.cs)
+  for a simple tower powered by one consumed good, usually water.
+* [`ManufactoryIrrigationTower`](https://github.com/ihsoft/TimberbornMods/blob/main/TimberCommons/IrrigationSystem/ManufactoryIrrigationTower.cs)
+  for a recipe-based tower that consumes ingredients through the regular manufactory logic.
 
-* _Water dump_. It will be dropping the specified amounts of water at the output tile.
-* _Water consumer_. It will be taking the specified amounts of water from the input tile.
-* _Water mover_. It will be taking water from the input and dropping it at the output. Based on the settings, it can simulate a free water flow (valve mode) or forcibly move water, regardless to the level differences (pump mode).
+Both tower types irrigate tiles around the building while the building is active. The configured consumption or recipe
+duration should describe full coverage; TimberCommons scales runtime consumption by the actual covered area.
 
-See example of the usage in the [`WaterVlave`](https://github.com/ihsoft/TimberbornMods/blob/main/TimberCommons/WaterValveComponent/WaterValve.cs) component that implements a configurable one way water valve.
+## Common tower fields
 
-## Water valve
+Both tower specs use these fields:
 
-A Unity component that can be used to build a building prefab for one way water valve. This valve only moves water if the water level at the output is lower than the level at the input. Extra limits can be specified.
+* `IrrigationRange` - maximum irrigation distance from the building foundation.
+* `IrrigateFromGroundTilesOnly` - optional, defaults to `true`. When enabled, the tower starts its range search only
+  from foundation blocks marked as ground-only.
 
-![image](https://github.com/ihsoft/TimberbornMods/assets/7295777/51f88eef-7234-4c10-845c-f3aafdd6a9b3)
+Useful range details for blueprint authors:
 
-* _Show UI panel_. If set to _false_, then no UI will be presented if the valve building is selected.
-* _Input coordinates_. Relative coordinates of the tile to get the water from.
-* _Output coordinates_. Relative coordinates of the tile to drop the water at.
-* _Water flow per second_. Maximum allowed flow of moving water in "cubic metres per second" units.
-* _Can change flow in game_. If set to _true_ and the UI panel is allowed, the players can select the valve and adjust the flow rate during the game.
-* _Minimum in game flow_. If flow rate is allowed to be changed in game, then this value specifies the lower boundary. The upper boundary will be "Water flow per second".
-* _Minimum water level at intake_. Relative water depth below which the water must not be taken. The level is measured relative to the building's base Z. The value will be disregarded if it's zero or negative. _See notes below_.
-* _Maximum water level at outtake_. Relative water depth above which the water must not be dumped.  The level is measured relative to the building's base Z. The value will be disregarded if it's zero or negative. _See notes below_.
-* _Allow disabling output level check_. If set to _true_, then players will be able to disable output level check during the game via UI panel.
+* Range is measured from the building foundation, not from a single center tile.
+* Affected tiles must be connected to the tower and on the tower's ground level.
+* Terrain obstacles and full-moisture barriers can block the range.
+* Building efficiency can reduce the active range.
 
-_NOTES_. If both the minimum and maximum levels are not provided, then the valve will completely ignore its Z position and will only work with the absolute water heights on the 2D water map. This may be handy in some cases, but for a regular valve is unlikely a desirable behavior. If you don't want this behavior, but also don't want to define any input/output limits, just set the minimum level to a value close to zero, but not zero (like `0.0001`).
+## Simple good-consuming tower
 
-## Irrigation towers
+Use `GoodConsumingIrrigationTower` when the building should consume exactly one good.
 
-This content is coming soon...
+Required components:
+
+* `GoodConsumingBuilding`
+* `GoodConsumingBuildingSpec` with exactly one `ConsumedGoodSpec`
+* `GoodConsumingIrrigationTowerSpec`
+
+`GoodConsumingIrrigationTowerSpec` fields:
+
+* `IrrigationRange`
+* `IrrigateFromGroundTilesOnly`
+
+The tower consumes goods only while it has reachable tiles. If the building also has range-effect components, all of
+them are active whenever the tower irrigates.
+
+## Recipe-based tower
+
+Use `ManufactoryIrrigationTower` when the building should consume different ingredient sets through recipes.
+
+Required components:
+
+* `Manufactory`
+* `ManufactorySpec`
+* `ManufactoryIrrigationTowerSpec`
+
+Do not configure another production executor, such as a workplace or production increaser. The tower itself drives the
+manufactory production.
+
+`ManufactoryIrrigationTowerSpec` fields:
+
+* `IrrigationRange`
+* `IrrigateFromGroundTilesOnly`
+* `Effects` - optional recipe-to-effect mappings in the `<recipe id>=<effect group>` format.
+
+Example:
+
+```text
+Water=NormalIrrigation
+Fertilizer=GrowthBoost
+```
+
+The tower irrigates while the manufactory is unblocked and ready to produce. If `Effects` are configured, only range
+effects matching the current recipe's effect group are active.
+
+## Built-in range effects
+
+Range effects are optional components that can be added to irrigation tower prefabs.
+
+### Modify growable growth
+
+[`ModifyGrowableGrowthRangeEffect`](https://github.com/ihsoft/TimberbornMods/blob/main/TimberCommons/IrrigationSystem/ModifyGrowableGrowthRangeEffect.cs)
+changes the growth rate of growables in the active range.
+
+`ModifyGrowableGrowthRangeEffectSpec` fields:
+
+* `EffectGroup` - group name used by `ManufactoryIrrigationTower`. It is ignored by `GoodConsumingIrrigationTower`.
+* `GrowthRateModifier` - relative percent modifier. For example, `15.5` means +15.5%, and `-8.5` means -8.5%.
+* `ComponentsFilter` - optional full component type names. If set, a growable matches when it has any listed
+  component.
+* `PrefabNamesFilter` - optional exact prefab names.
+
+When multiple growth effects overlap, modifiers do not stack by simple addition. The effective result uses the best
+positive booster and the worst negative moderator.
+
+### Block contamination
+
+[`BlockContaminationRangeEffect`](https://github.com/ihsoft/TimberbornMods/blob/main/TimberCommons/IrrigationSystem/BlockContaminationRangeEffect.cs)
+blocks contamination on the active range.
+
+`BlockContaminationRangeEffectSpec` fields:
+
+* `EffectGroup` - group name used by `ManufactoryIrrigationTower`. It is ignored by `GoodConsumingIrrigationTower`.
+
+Overlapping contamination-blocking ranges are tracked independently, so removing one effect does not remove protection
+provided by another active effect.
+
+## Checklist
+
+For a new tower blueprint:
+
+* Choose `GoodConsumingIrrigationTower` for one consumed good, or `ManufactoryIrrigationTower` for recipes.
+* Add the matching Timberborn building component and spec.
+* Set `IrrigationRange`.
+* Configure consumption or recipes for full coverage.
+* Add built-in range effects if the tower should do more than irrigate.
+* For recipe-based towers, map recipe ids to effect groups with `Effects`.
+
+## C# extension points
+
+Mods that need custom range behavior can implement
+[`IRangeEffect`](https://github.com/ihsoft/TimberbornMods/blob/main/TimberCommons/IrrigationSystem/IRangeEffect.cs).
+
+```csharp
+public interface IRangeEffect {
+  public string EffectGroup { get; }
+  public void ApplyEffect(HashSet<Vector3Int> tiles);
+  public void ResetEffect();
+}
+```
+
+`ApplyEffect` receives the currently reachable tiles. `ResetEffect` must undo everything the last `ApplyEffect` call
+did. Tower components may call these methods again when coverage, recipe, terrain, barriers, or building state changes.
+
+For deeper integrations, inherit from `IrrigationTower` only if the ready-to-use tower components do not fit the
+building model.
