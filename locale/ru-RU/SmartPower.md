@@ -1,74 +1,191 @@
-**На русском языке эта странциа пока не доступна, но будет.**
+# Обзор
 
-# Overview
+SmartPower оптимизирует механические энергосети. Он уменьшает лишнюю выработку генераторов, снижает потребление
+энергии простаивающими зданиями и добавляет дополнительный интерфейс для состояния батарей и автоматизации.
 
-This mod modifies some power generating and consuming buildings to optimize power usage. It also adds some UI sugar to the existing components.
+Эта страница описывает SmartPower 1.17.0 для Timberborn 1.1.
 
-Features overview:
-* Ironteeth Engines load automatically go up and down to minimize the wood consumption while providing enough power supply.
-* Engines will charge batteries in a specified range from 10%/35% up to 65%/90% of the charge. The exact setting can be defined per engine.
-* Irontheeth charging station consumes power only when charging a bot. In the idle state it's not taking power.
-* All powered attractions work and consume power only if there is at least one attendee. Unoccupied attractions don't take power.
-* All powered manufactures go into power saving mode if they cannot make product. In the power saving mode the consumption is only 10% of the nominal building power.
-* [UI] Mechanical nodes (thafts, generators, etc) show extra information about batteries status.
+Краткий обзор возможностей:
 
-![image](https://github.com/ihsoft/TimberbornMods/assets/7295777/0ebd3546-9bb4-45f2-9952-dca027ed35e4)
-![image](https://github.com/ihsoft/TimberbornMods/assets/7295777/79715868-4c0d-4bfb-833b-06481e9ae7d9)
+* Двигатели Железнозубых и другие генераторы, потребляющие товары, могут автоматически останавливаться и запускаться
+  в зависимости от потребности сети.
+* Колеса также могут автоматически останавливаться и запускаться, с отдельными настройками задержек.
+* Генераторы могут поддерживать заряд батарей в настраиваемом диапазоне.
+* Потребители энергии могут приостанавливаться, если сеть не может дать достаточно мощности, или если заряд батарей
+  ниже заданного уровня.
+* Зарядные станции для ботов потребляют полную мощность только во время зарядки бота. В простое они потребляют 1 л.с.
+* Аттракционы с питанием потребляют полную мощность только во время использования. Без посетителей они потребляют
+  1 л.с.
+* Производственные здания с питанием переходят в энергосберегающий режим, когда не могут производить. В этом режиме
+  они потребляют 10% от номинальной мощности, а если рецепт не выбран, то не потребляют энергию вовсе.
+* Механические узлы показывают дополнительную статистику по батареям всей сети.
 
-## Automatic engines start/stop
+![Интерфейс автоматизации генератора](https://github.com/ihsoft/TimberbornMods/assets/7295777/0ebd3546-9bb4-45f2-9952-dca027ed35e4)
+![Настройки диапазона батарей](https://github.com/ihsoft/TimberbornMods/assets/7295777/79715868-4c0d-4bfb-833b-06481e9ae7d9)
 
-In the vanilla game, the engines stop only if the is no power demand in the network. If there is at least one consumer, then all the engines will be working, regardless to the real power demand. `SmartPower` improves this logic. Now, all unnecessary engines will stop burning wood and producing power. However, they will not turn off, i.e. they will still be requiring a worker. In case of demand goes up, some of the stopped engines will start to cover the increase. If the demand raises at a big spike, then it's possible to get a shortage for a second or two. This can be resolved by adding batteries. Even one battery will be able to cover such spikes.
+## Автоматизация генераторов
 
-Checkout [this video](https://www.youtube.com/watch?v=QkpdcSCoNKA) to see how it works (old demo, no new control features).
+В обычной игре двигатели работают, пока в сети есть хоть какая-то потребность в энергии. SmartPower позволяет
+поддерживаемым генераторам останавливаться, когда их мощность не нужна, и запускаться снова, когда потребность
+возрастает.
 
-### Edge case: no active consumers in the network
+Поддерживаемые типы генераторов:
 
-There is a trick, though. The smart logic creates an edge case: if all the consumers in the network are idle and don't create a demand, then all engines will stop. In this case, the game will assume the network is not powered, and all the connected buildings will be assumed to be unpowered too. And if the building is unpowered, then it will never be attended by a worker and never will start consuming power. Thus, the engines will never start. Dead end? No!
+* генераторы, потребляющие товары, например Двигатели Железнозубых;
+* генераторы с бобровым приводом, например Колеса.
 
-There are two ways to solve this problem:
-1. Add a battery to the network. As long as the battery has even a small charge, the network will be assumed powered. And when any demand appears, the engines will start and cover it. As well as they will charge the battery.
-2. In the early game, when making battery is too expensive, some of the engines can be set into mode "always on". It's enough to have just one such engine per network, but you can set multiple to optimize power generation in your specific case.
+Каждый поддерживаемый генератор получает панель автоматизации:
 
-![image](https://github.com/ihsoft/TimberbornMods/assets/7295777/2010707a-c2a2-450d-91e9-1733c829a323)
+* `Автоматизировать этот генератор` включает или выключает управление SmartPower для этого генератора.
+* `Держать заряд батарей в диапазоне` задает нижний и верхний пороги заряда батарей.
+* `Применить ко всем генераторам` копирует настройки текущего генератора на другие генераторы того же типа в той же
+  сети.
 
-## Battery charging
+Настройки генераторов сохраняются и копируются обычными игровыми инструментами копирования и дублирования зданий.
 
-To make the power balancing logic more efficient, the engines now charge batteries in a more sophisticated way. Instead of doing it constantly, they charge the batteries until the total charge reaches the maximum threshold. After this point, the engines stop and let the batteries to cover the demand. When the total charge drops below minimum threshold, the engines start and begin charging the batteries again. This charge/discharge process repeats endlessly. It ensures that the wood is spent the most efficient way and nothing is burnt for nothing.
+Посмотрите [это видео](https://www.youtube.com/watch?v=QkpdcSCoNKA), чтобы увидеть исходную идею в действии. Это старая
+демонстрация, поэтому текущие элементы управления в ней не показаны.
 
-The minimum/maximum charge levels can be setup on per engine basis. The default settings: minimum level 65% and maximum level 90%. This setting is good when only the engines power the network as they keep the batteries at the high charged level (90% max). However, if there are other sources of power in the network (like water wheels), then it makes sense to lower the charging range to capture more of the "free" power. E.g. with the setting 10%/35%, the engines will ensure that the batteries will never go below 10%, but at the same time will not waste wood charging it too high. Once the batteries are charged to 35%, the engines will stop and let the other sources to fill the rest 65% of the capacity.
+## Зарядка батарей
 
-![image](https://github.com/ihsoft/TimberbornMods/assets/7295777/d6f53ae8-a0b2-41cd-9912-d98d2824e5da)
+Когда в сети есть батареи и нет приостановленных потребителей, резервирующих мощность, SmartPower использует пороги
+заряда, настроенные для конкретного генератора:
 
-## Idle charging stations
+* если генератор приостановлен, а суммарный заряд батарей падает ниже нижнего порога, он запускается;
+* если генератор работает, а суммарный заряд батарей поднимается выше верхнего порога, он останавливается.
 
-In the vanilla game, the chargers always take 50hp of power, even if they are not used. It significantly impacts the ability to plan bots network. With `SmartPower`, the charges will only be taking power when they are actually charging a bot. Thus, it's now possible to build the chargers "just in case". Regardless to how many of them were built, they will take as much power as needed to charge the bots and not more.
+Диапазон по умолчанию: 65% - 90%.
 
-![image](https://github.com/ihsoft/TimberbornMods/assets/7295777/279d1f65-cc21-484b-a3b2-a0d7025ace02)
+Это полезно, когда двигатели являются основным источником энергии: они держат батареи около высокого резерва и не
+сжигают древесину после достижения целевого заряда.
 
-## Idle powered attractions
+Если в сети также есть бесплатные или нестабильные источники энергии, например водяные колеса, используйте более низкий
+диапазон. Например, 10% - 35% позволяет двигателям защищать сеть от глубокой разрядки, оставляя большую часть емкости
+батарей доступной для бесплатной энергии.
 
-In the vanilla game, the attractions are consuming power 24h a day once connected to the network. However, they are actually used only a part of the day. Usually, it's the end of the day after the work shift is over. With `SmartPower`, the attractions only work if there is at least one attendee.
+![Диапазон заряда батарей](https://github.com/ihsoft/TimberbornMods/assets/7295777/d6f53ae8-a0b2-41cd-9912-d98d2824e5da)
 
-This logic applies to all attractions, both the stock game ones (mud bath, carousel) and the ones created in mods (like Ferris Wheel).
+## Колеса
 
-![image](https://github.com/ihsoft/TimberbornMods/assets/7295777/cb33c05e-9502-4646-add2-f95f4437122d)
+Колеса используют ту же модель автоматизации, что и двигатели, но их задержки работают иначе. После запуска колеса может
+пройти время, прежде чем бобер войдет внутрь и начнет вырабатывать энергию.
 
-## Power saving mode in manufactures
+Поэтому, когда SmartPower обнаруживает нехватку в сети с приостановленными колесами, сначала запускаются все нужные
+колеса. Когда в сети снова хватает выработки, лишние колеса могут быть приостановлены.
 
-In the vanilla game, if a building needs power to make products, then it always consumes it at the highest level. The are only few cases when such building doesn't take power: no worker assigned and worker is off the working hours. However, there are many more cases when the building is actually does nothing, but the power is still consumed. `SmartPower` covers this gap. If the building cannot make product, then it's brought to the _power saving mode_. In this mode it consumes only 10% of the nominal power. E.g. if _Smelter_ cannot make metal blocks, then it consumes only 20hp instead of the full 200hp.
+Настройки автоматизации колес хранятся отдельно от настроек двигателей.
 
-The following cases are currently recognized and turn the building into the power saving mode:
-* _No workers at workplace_. Triggers when an assigned worker has left the building during the working hours for any need. E.g. the worker may be delivering the required ingredients or moving out the product.
-* _Missing ingerdients_. Triggers if there is not enough ingredients to start the production.
-* _Fuel has ran out_. Triggers if the recipe requires fuel, and there is not enough fuel in the reserve.
-* _Too much products_. Triggers when there is no more space in the inventory for the products.
+## Особый случай: нет активных потребителей
 
-The building in the saving mode gets a special icon in the right panel, and a badge that describes the condition will be added below the power consumption stat.
+Если все потребители в сети простаивают и не создают потребности, все автоматизированные генераторы могут
+остановиться. В таком состоянии обычная игра может считать сеть необеспеченной энергией, и некоторые здания никогда не
+начнут работать, потому что не смогут получить питание.
 
-![image](https://github.com/ihsoft/TimberbornMods/assets/7295777/e4db4855-d18d-429a-b92c-d167f90ffa3c)
+Есть два способа избежать этого:
 
-## UI sugar: Batteries charge stat
+1. Добавить в сеть хотя бы одну батарею. Даже небольшой заряд позволит сети оставаться пригодной к работе достаточно
+   долго, чтобы появилась потребность и генераторы снова запустились.
+2. Оставить один генератор без автоматизации или выключить автоматизацию на генераторе, который должен вести себя как в
+   обычной игре.
 
-The vanilla game doesn't let checking the total capacity and charge of the batteries in the network. `SmartPower` adds extra information to the network status section that shows the total capacity/charge of the batteries, as well as the current in/out flow and the expected life/charge time.
+![Опция постоянно включенного генератора](https://github.com/ihsoft/TimberbornMods/assets/7295777/2010707a-c2a2-450d-91e9-1733c829a323)
 
-![image](https://github.com/ihsoft/TimberbornMods/assets/7295777/f50cdb95-e69c-44c5-b685-30386018f02f)
+## Автоматизация потребителей
+
+SmartPower добавляет элементы управления автоматизацией для потребителей энергии. Это относится к зданиям с входом
+механической энергии, включая обычные игровые здания и совместимые здания из модов.
+
+Настройки потребителя:
+
+* `Автоматизация` включает или выключает управление SmartPower для этого здания.
+* `Минимальная эффективность` приостанавливает здание, если сеть не может обеспечить заданную эффективность питания.
+  Значение по умолчанию: 90%.
+* `Останавливать, если заряд батарей ниже` может приостанавливать здание, когда заряд батарей ниже заданного уровня.
+  Порог по умолчанию: 30%.
+* `Применить ко всем таким зданиям` копирует текущие настройки на похожие здания в той же сети.
+
+Приостановка не то же самое, что ручная пауза здания. Приостановленное здание временно блокируется SmartPower,
+резервирует нужную ему мощность и автоматически возобновляет работу, когда сеть снова может его поддержать.
+
+## Зарядные станции для ботов
+
+В обычной игре зарядные станции для ботов потребляют полную мощность даже тогда, когда бот не заряжается. Со
+SmartPower зарядная станция потребляет полную мощность только во время зарядки бота. В простое она потребляет 1 л.с.
+
+Это делает практичным строительство дополнительных зарядных станций на пиковую нагрузку без полной оплаты энергией в
+течение всего дня.
+
+![Режимы зарядной станции](https://github.com/ihsoft/TimberbornMods/assets/7295777/279d1f65-cc21-484b-a3b2-a0d7025ace02)
+
+## Аттракционы с питанием
+
+Аттракционы с питанием потребляют полную мощность только тогда, когда у них есть хотя бы один посетитель. Если
+аттракцион подключен к энергии, но посетителей нет, он остается в режиме низкого потребления и берет 1 л.с.
+
+Это относится к обычным игровым аттракционам с питанием и совместимым аттракционам из модов.
+
+![Режим низкого потребления аттракциона](https://github.com/ihsoft/TimberbornMods/assets/7295777/cb33c05e-9502-4646-add2-f95f4437122d)
+
+## Производственные здания с питанием
+
+Производственные здания с питанием переходят в энергосберегающий режим, когда у них выбран рецепт, но они не могут
+производить. В энергосберегающем режиме они потребляют 10% от номинальной мощности, но не меньше 1 л.с.
+
+Распознаваемые причины энергосберегающего режима:
+
+* сейчас нет работника на рабочем месте, которому нужны работники;
+* не хватает ингредиентов;
+* не хватает топлива;
+* заблокирован выходной склад.
+
+Если рецепт не выбран, производственное здание не потребляет энергию.
+
+Здание показывает иконку состояния и строку состояния, объясняющую, почему включен энергосберегающий режим.
+
+![Энергосберегающий режим производственного здания](https://github.com/ihsoft/TimberbornMods/assets/7295777/e4db4855-d18d-429a-b92c-d167f90ffa3c)
+
+## Интерфейс статистики батарей
+
+SmartPower добавляет информацию о батареях в секцию механической сети. Когда выбранное здание подключено к сети с
+батареями, панель может показывать:
+
+* суммарный заряд и емкость батарей;
+* заряд в процентах, если это включено в настройках;
+* текущую скорость зарядки или разрядки;
+* расчетное время до полной зарядки или разрядки;
+* состояние простоя или истощения батарей.
+
+![Интерфейс статистики батарей](https://github.com/ihsoft/TimberbornMods/assets/7295777/f50cdb95-e69c-44c5-b685-30386018f02f)
+
+## Настройки мода
+
+Настройки SmartPower можно изменить через интерфейс настроек мода. Настройки интерфейса батарей доступны и в главном
+меню, и в игре.
+
+Настройки батарей:
+
+* показать или скрыть статистику батарей;
+* показывать заряд батарей в процентах;
+* гистерезис активации потребителей, 0-5 часов, по умолчанию 1 час.
+
+Настройки генераторов:
+
+* показывать плавающую иконку для приостановленных генераторов, потребляющих товары;
+* показывать плавающую иконку для приостановленных генераторов с бобровым приводом;
+* задержка остановки Колеса, 0-120 минут, по умолчанию 30 минут;
+* задержка запуска Колеса, 0-120 минут, по умолчанию 15 минут.
+
+Настройки потребителей:
+
+* показывать плавающую иконку для приостановленных потребителей с рабочим местом;
+* задержки остановки/запуска потребителей с рабочим местом, по умолчанию 60/60 минут;
+* показывать плавающую иконку для приостановленных потребителей без работников;
+* показывать плавающую иконку для приостановленных аттракционов;
+* задержки остановки/запуска аттракционов, по умолчанию 60/30 минут.
+
+## Совместимость версий
+
+SmartPower 1.17.0 предназначен для Timberborn 1.1 и требует версию игры 1.1.0.0 или новее.
+
+Пакет релиза также сохраняет версию, совместимую с Timberborn 1.0: SmartPower 1.16.3 для версий игры 1.0.12.7 -
+1.0.99.99. Поведение и интерфейс могут отличаться между ветками 1.0 и 1.1.
