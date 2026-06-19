@@ -326,16 +326,56 @@ Note that in difference to signals, the access operators will __not__ notify the
 
 ## Some useful components and their properties
 
-Below are the typical components and their properties that you may want to access. It's not the complete list!
+Below are the common properties that are useful in scripts and templates. It is not a complete component reference.
 
-- `BatteryController.Charge` - the current charge level of a gravity battery.
-- `Floodgate.MaxHeight` - the maximum height of the floodgate.
+Remember that these properties do not trigger rules by themselves. Use them together with signals.
+
+### Inventory
+
 - `Inventory.Capacity` - the _total_ capacity of the building inventory. If inventory allows more than one good, the capacity will be a multiple of the number of the goods and their capacities.
+- `Inventory.TotalAmountInStock` - the total amount of all goods stored in the inventory.
+- `Inventory.IsFull`, `Inventory.IsEmpty` - tell if the inventory is full or empty. These are boolean values: `true` => `1`, `false` => `0`.
+- `Inventory.HasAnyUnreservedStock` - tells if the inventory has any stored goods that are not reserved by haulers or workers.
+- `Inventory.HasUnwantedStock` - tells if the inventory contains goods that are no longer allowed by its current configuration.
 - `Inventory.InputGoods` - the full list of good IDs that the inventory can take (input).
 - `Inventory.OutputGoods` - the full list of good IDs that the inventory can give (output).
 - `SingleGoodAllower.AllowedGood` - the single good that is allowed on the building. It's usually a stockpile building.
-- `SingleGoodAllower.HasAllowedGood` - tells if the building has any good selected for the storage. In the component, the value is boolean, but in the script it is numeric: 0 => `false`; anything else => `true`.
+- `SingleGoodAllower.HasAllowedGood` - tells if the building has any good selected for the storage. In the component, the value is boolean, but in the script it is numeric: `0` => `false`; anything else => `true`.
+
+### Workplaces and manufactories
+
 - `Workplace.MaxWorkers` - the maximum number of workers that can work on the building.
+- `Workplace.DesiredWorkers` - the desired number of workers currently set on the building.
+- `Workplace.NumberOfAssignedWorkers` - the number of workers actually assigned to the building.
+- `Workplace.Understaffed`, `Workplace.Overstaffed` - tell if the workplace currently has too few or too many workers. These are boolean values.
+- `Manufactory.ProductionProgress` - the current production progress: `0.0` - `1.0`.
+- `Manufactory.FuelRemaining` - the current fuel progress for the active recipe: `0.0` - `1.0`.
+- `Manufactory.HasFuel`, `Manufactory.HasAllIngredients`, `Manufactory.IsReadyToProduce` - boolean production state helpers.
+
+### Power
+
+- `MechanicalNode.NominalBatteryCharge` - the current nominal charge of a battery in power units.
+- `MechanicalNode.NominalBatteryCapacity` - the current nominal battery capacity in power units.
+- `MechanicalNode.NominalBatteryChargeLevel` - the battery charge ratio: `0.0` - `1.0`.
+- `MechanicalNode.Powered` - tells if the mechanical network is currently powered.
+- `MechanicalNode.ActiveAndPowered` - tells if the building is active and powered.
+- `MechanicalNode.PowerEfficiency` - the current power efficiency of the mechanical network: `0.0` - `1.0`.
+
+### Water
+
+- `Floodgate.MaxHeight` - the maximum height of the floodgate.
+- `FillValve.MinTargetHeight`, `FillValve.MaxTargetHeight` - the absolute target-height bounds of the Fill Valve.
+- `FillValve.TargetDepth`, `FillValve.AutomationTargetDepth` - the manual and stock-automation target depths of the Fill Valve, measured from its minimum target height.
+- `ThrottlingValve.MaxOutflowLimit` - the maximum outflow limit of the Throttling Valve.
+- `ThrottlingValve.OutflowLimit`, `ThrottlingValve.OutflowLimitEnabled` - the current manual outflow limit and whether it is enabled.
+- `WaterSourceRegulator.IsOpen`, `WaterSourceRegulator.OpenMode`, `WaterSourceRegulator.ClosedMode`, `WaterSourceRegulator.AutomatedMode` - the current state of a controllable water source regulator.
+
+### Common building state
+
+- `BlockObject.IsFinished`, `BlockObject.IsUnfinished` - tell if the building is finished or still under construction.
+- `BlockableObject.IsUnblocked` - tells if the building is not blocked.
+- `PausableBuilding.Paused` - tells if a pausable building is currently paused.
+- `Emptiable.IsMarkedForEmptying` - tells if the building is currently marked for emptying.
 
 # Preprocessor
 
