@@ -57,8 +57,9 @@ TimberCommons предоставляет переиспользуемые ком
 Полный JSON-документ в форме blueprint можно посмотреть здесь:
 [`ExampleIrrigationTower.Folktails.blueprint.json`](https://raw.githubusercontent.com/wiki/ihsoft/TimberbornMods/examples/ExampleIrrigationTower.Folktails.blueprint.json).
 
-Полный пример рассчитан на Timberborn 1.1 и TimberCommons 1.16.0. Замените template name, ключи локализации, icon, путь
-к модели, стоимость, tool group и числовые значения на свои, а затем проверьте blueprint в целевой версии игры.
+Полный пример рассчитан на Timberborn 1.1 и подходит для TimberCommons 1.16.0 и 1.16.1 (TBD). Замените template name,
+ключи локализации, icon, путь к модели, стоимость, tool group и числовые значения на свои, а затем проверьте blueprint
+в целевой версии игры.
 
 Специфичная для TimberCommons часть маленькая:
 
@@ -137,7 +138,10 @@ Range effects - это необязательные компоненты, кот
   -8.5%.
 * `ComponentsFilter` - необязательные полные имена типов компонентов. Если список задан, растение подходит, когда у
   него есть любой из перечисленных компонентов.
-* `PrefabNamesFilter` - необязательные точные имена prefab.
+* `TemplateNamesFilter` - необязательные точные имена template из `TemplateSpec.TemplateName` растения.
+
+`PrefabNamesFilter` устарел в TimberCommons 1.16.1 (TBD). Он пока остается только для временной совместимости со
+старыми блюпринтами, но в новых спеках его использовать не следует.
 
 Когда несколько эффектов роста пересекаются, модификаторы не складываются простой суммой. Итоговый результат использует
 лучший положительный booster и худший отрицательный moderator.

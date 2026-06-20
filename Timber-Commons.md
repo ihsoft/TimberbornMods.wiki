@@ -57,8 +57,9 @@ them are active whenever the tower irrigates.
 For a complete blueprint-shaped JSON document, see
 [`ExampleIrrigationTower.Folktails.blueprint.json`](https://raw.githubusercontent.com/wiki/ihsoft/TimberbornMods/examples/ExampleIrrigationTower.Folktails.blueprint.json).
 
-The full example targets Timberborn 1.1 and TimberCommons 1.16.0. Replace the template name, localization keys, icon,
-model path, costs, tool group, and numbers with your own values, then validate the blueprint in the target game version.
+The full example targets Timberborn 1.1 and is valid for TimberCommons 1.16.0 and 1.16.1 (TBD). Replace the template
+name, localization keys, icon, model path, costs, tool group, and numbers with your own values, then validate the
+blueprint in the target game version.
 
 The TimberCommons-specific part is small:
 
@@ -136,7 +137,10 @@ changes the growth rate of growables in the active range.
 * `GrowthRateModifier` - relative percent modifier. For example, `15.5` means +15.5%, and `-8.5` means -8.5%.
 * `ComponentsFilter` - optional full component type names. If set, a growable matches when it has any listed
   component.
-* `PrefabNamesFilter` - optional exact prefab names.
+* `TemplateNamesFilter` - optional exact template names from the growable's `TemplateSpec.TemplateName`.
+
+`PrefabNamesFilter` is deprecated in TimberCommons 1.16.1 (TBD). It is still present only for temporary compatibility
+with older blueprints and should not be used in new specs.
 
 When multiple growth effects overlap, modifiers do not stack by simple addition. The effective result uses the best
 positive booster and the worst negative moderator.
