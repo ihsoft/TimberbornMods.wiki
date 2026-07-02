@@ -1,8 +1,20 @@
 # Overview
 
-TimberCommons provides reusable irrigation tower components for building blueprints. A mod can use these components to
-create custom buildings that irrigate nearby terrain and optionally apply effects to growables or contamination in the
-active range.
+TimberCommons provides small gameplay and UI improvements, plus reusable irrigation tower components for building
+blueprints. A mod can use these components to create custom buildings that irrigate nearby terrain and optionally apply
+effects to growables or contamination in the active range.
+
+## Features for players
+
+TimberCommons includes several player-facing quality-of-life features:
+
+* **Active mod filter** - adds a **Show active** filter to the mod selection dialog, making it easier to review which
+  installed mods are enabled.
+* **Better save loading information** - shows the saved game version in the load-game preview. The save-load mod
+  incompatibility dialog can also help enable installed disabled mods directly from the warning.
+
+The save-load mod incompatibility dialog enhancement can be disabled in TimberCommons settings. TimberCommons disables
+that option automatically when another mod also patches the same game dialog.
 
 Most blueprint authors only need the sections below. The lower-level C# extension points are described at the end of
 the page.
@@ -57,9 +69,9 @@ them are active whenever the tower irrigates.
 For a complete blueprint-shaped JSON document, see
 [`ExampleIrrigationTower.Folktails.blueprint.json`](https://raw.githubusercontent.com/wiki/ihsoft/TimberbornMods/examples/ExampleIrrigationTower.Folktails.blueprint.json).
 
-The full example targets Timberborn 1.1 and is valid for TimberCommons 1.16.0 and 1.16.1 (TBD). Replace the template
-name, localization keys, icon, model path, costs, tool group, and numbers with your own values, then validate the
-blueprint in the target game version.
+The full example targets Timberborn 1.1 and is valid for TimberCommons 1.16.0 and newer. Replace the template name,
+localization keys, icon, model path, costs, tool group, and numbers with your own values, then validate the blueprint
+in the target game version.
 
 The TimberCommons-specific part is small:
 
@@ -139,8 +151,8 @@ changes the growth rate of growables in the active range.
   component.
 * `TemplateNamesFilter` - optional exact template names from the growable's `TemplateSpec.TemplateName`.
 
-`PrefabNamesFilter` is deprecated in TimberCommons 1.16.1 (TBD). It is still present only for temporary compatibility
-with older blueprints and should not be used in new specs.
+`PrefabNamesFilter` is deprecated. It is still present only for temporary compatibility with older blueprints and should
+not be used in new specs.
 
 When multiple growth effects overlap, modifiers do not stack by simple addition. The effective result uses the best
 positive booster and the worst negative moderator.
