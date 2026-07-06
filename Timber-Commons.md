@@ -10,6 +10,7 @@ TimberCommons includes several player-facing quality-of-life features:
 
 * **Active mod filter** - adds a **Show active** filter to the mod selection dialog, making it easier to review which
   installed mods are enabled.
+* **Measured Throttling Valve flow** - shows the current measured flow under the Throttling Valve flow slider.
 * **Better save loading information** - shows the saved game version in the load-game preview. The save-load mod
   incompatibility dialog can also help enable installed disabled mods directly from the warning.
 
