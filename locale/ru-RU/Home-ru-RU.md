@@ -8,3 +8,4 @@
 * [Автоматизация (скрипты)](./Автоматизация-(скрипты))
 * [SmartPower](./SmartPower)
 * [TimberCommons](./TimberCommons)
+* [X-Ray](./XRay)
