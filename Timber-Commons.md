@@ -14,8 +14,9 @@ TimberCommons includes several player-facing quality-of-life features:
   default, how many workers were injured yesterday. The **Show how many workers were injured yesterday** setting hides
   only the yesterday count when disabled.
 * **Measured Throttling Valve flow** - shows the current measured flow under the Throttling Valve flow slider.
-* **Better save loading information** - shows the saved game version in the load-game preview. The save-load mod
-  incompatibility dialog can also help enable installed disabled mods directly from the warning.
+* **Better save loading information** - shows the saved game version in the load-game preview. The preview also shows
+  the saved faction's logo; hover over it to see the localized faction name. The save-load mod incompatibility dialog
+  can also help enable installed disabled mods directly from the warning.
 
 The save-load mod incompatibility dialog enhancement can be disabled in TimberCommons settings. TimberCommons disables
 that option automatically when another mod also patches the same game dialog.
