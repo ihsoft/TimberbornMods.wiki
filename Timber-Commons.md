@@ -4,6 +4,9 @@ TimberCommons provides small gameplay and UI improvements, plus reusable irrigat
 blueprints. A mod can use these components to create custom buildings that irrigate nearby terrain and optionally apply
 effects to growables or contamination in the active range.
 
+This page was last updated for version [1.23.0](https://github.com/ihsoft/TimberbornMods/blob/main/TimberCommons/CHANGELOG.md)
+on August 13th, 2026.
+
 ## Features for players
 
 TimberCommons includes several player-facing quality-of-life features:
@@ -11,8 +14,9 @@ TimberCommons includes several player-facing quality-of-life features:
 * **Active mod filter** - adds a **Show active** filter to the mod selection dialog, making it easier to review which
   installed mods are enabled.
 * **Workplace injury statistics** - for workplaces that can injure workers, shows the injury probability and, by
-  default, how many workers were injured yesterday. The **Show how many workers were injured yesterday** setting hides
-  only the yesterday count when disabled.
+  default, a chart with today's injuries and up to 28 days of workplace injury history in the building panel and its
+  tooltip. The **Show workplace injury history** setting hides the chart and related history while leaving the injury
+  probability available.
 * **Measured Throttling Valve flow** - shows the current measured flow under the Throttling Valve flow slider.
 * **Better save loading information** - shows the saved game version in the load-game preview. The preview also shows
   the saved faction's logo; hover over it to see the localized faction name. The save-load mod incompatibility dialog
