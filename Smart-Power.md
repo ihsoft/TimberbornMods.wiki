@@ -3,7 +3,7 @@
 SmartPower optimizes mechanical power networks. It reduces wasted generator output, lowers power consumption for idle
 buildings, and adds extra UI for battery and automation status.
 
-The current page describes SmartPower 1.17.0 for Timberborn 1.1.
+The current page describes SmartPower 1.18.0 for Timberborn 1.1.
 
 Feature overview:
 
@@ -14,8 +14,8 @@ Feature overview:
   configured charge level.
 * Bot charging stations consume full power only while charging a bot. In idle state they consume 1 hp.
 * Powered attractions consume full power only while used. Without attendees they consume 1 hp.
-* Powered manufactories enter power-saving mode when they cannot produce. In that mode they consume 10% of nominal
-  power, and they consume no power when no recipe is selected.
+* Powered manufactories enter power-saving mode when they cannot produce. By default, that mode consumes 10% of
+  nominal power, with a minimum of 1 hp. An option can change it to a fixed 1 hp.
 * Mechanical nodes show extra battery statistics for the whole network.
 
 ![Generator automation UI](https://github.com/ihsoft/TimberbornMods/assets/7295777/0ebd3546-9bb4-45f2-9952-dca027ed35e4)
@@ -125,6 +125,9 @@ This applies to stock powered attractions and compatible modded attractions.
 Powered manufactories enter power-saving mode when they have a selected recipe but cannot produce. In power-saving mode
 they consume 10% of nominal power, with a minimum of 1 hp.
 
+Enable **Consume only 1 hp in power saving mode** in the **Manufactories** settings section to use a fixed 1 hp instead
+of 10% of the manufactory's nominal power. The option is disabled by default.
+
 Recognized power-saving reasons:
 
 * no worker is currently at a workplace that needs workers;
@@ -177,9 +180,13 @@ Consumer settings:
 * show floating icon for suspended attractions;
 * attraction suspend/resume delays, default 60/30 minutes.
 
+Manufactory settings:
+
+* consume only 1 hp in power-saving mode instead of 10% of nominal power, disabled by default.
+
 ## Version compatibility
 
-SmartPower 1.17.0 targets Timberborn 1.1 and requires game version 1.1.0.0 or newer.
+SmartPower 1.18.0 targets Timberborn 1.1 and requires game version 1.1.0.0 or newer.
 
 The release package also keeps a Timberborn 1.0-compatible version: SmartPower 1.16.3 for game versions 1.0.12.7 -
 1.0.99.99. Behavior and UI can differ between the 1.0 and 1.1 branches.
