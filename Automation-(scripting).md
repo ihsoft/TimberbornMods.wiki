@@ -1,7 +1,14 @@
 _NOTE_. This document is updated occasionally as new features are introduced into the mod. However, the documentation is always a bit behind, and the newest features may not be captured yet.  
 To learn about the latest features, try applying all templates in the game and check the created rules via the Rules Editor dialog.
 
-This document was last updated for version [`4.8.0`](https://github.com/ihsoft/TimberbornMods/blob/main/Automation/CHANGELOG.md) on `July 9th, 2026`.
+This document was last updated for Advanced Automation [`4.10.0`](https://github.com/ihsoft/TimberbornMods/blob/main/Automation/CHANGELOG.md) (Timberborn 1.1) and [`4.0.10`](https://github.com/ihsoft/TimberbornMods/blob/main/Automation/CHANGELOG.md) (Timberborn 1.0) on `August 23rd, 2026`.
+
+## Version compatibility
+
+* **Timberborn 1.1**: Advanced Automation `4.10.0` includes the current scripting and rule-constructor features,
+  including the `ThrottlingValve.*` actions.
+* **Timberborn 1.0**: Advanced Automation `4.0.10` backports the feature set from versions `4.8.0` through `4.10.0`.
+  The `ThrottlingValve.*` actions are unavailable because Timberborn 1.0 does not have Throttling Valves.
 
 # Overview
 
