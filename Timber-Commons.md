@@ -4,8 +4,14 @@ TimberCommons provides small gameplay and UI improvements, plus reusable irrigat
 blueprints. A mod can use these components to create custom buildings that irrigate nearby terrain and optionally apply
 effects to growables or contamination in the active range.
 
-This page was last updated for version [1.23.0](https://github.com/ihsoft/TimberbornMods/blob/main/TimberCommons/CHANGELOG.md)
-on August 13th, 2026.
+This page was last updated for TimberCommons [1.23.0](https://github.com/ihsoft/TimberbornMods/blob/main/TimberCommons/CHANGELOG.md)
+(Timberborn 1.1) and [1.15.3](https://github.com/ihsoft/TimberbornMods/blob/main/TimberCommons/CHANGELOG.md)
+(Timberborn 1.0) on August 25th, 2026.
+
+## Version compatibility
+
+TimberCommons `1.23.0` targets Timberborn 1.1. The release package also provides TimberCommons `1.15.3` for
+Timberborn 1.0. The available features, behavior, and UI can differ between the two compatibility lines.
 
 ## Features for players
 

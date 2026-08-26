@@ -4,8 +4,14 @@ TimberCommons предоставляет небольшие улучшения �
 ирригационных башен для блюпринтов зданий. Мод может использовать эти компоненты, чтобы создавать собственные здания,
 которые орошают ближайшую местность и при желании применяют эффекты к растениям или загрязнению в активной зоне.
 
-Страница обновлена для версии [1.23.0](https://github.com/ihsoft/TimberbornMods/blob/main/TimberCommons/CHANGELOG.md)
-13 августа 2026 года.
+Страница обновлена для TimberCommons [1.23.0](https://github.com/ihsoft/TimberbornMods/blob/main/TimberCommons/CHANGELOG.md)
+(Timberborn 1.1) и [1.15.3](https://github.com/ihsoft/TimberbornMods/blob/main/TimberCommons/CHANGELOG.md)
+(Timberborn 1.0) 25 августа 2026 года.
+
+## Совместимость версий
+
+TimberCommons `1.23.0` предназначен для Timberborn 1.1. Пакет релиза также предоставляет TimberCommons `1.15.3`
+для Timberborn 1.0. Доступные функции, поведение и интерфейс могут отличаться между двумя линиями совместимости.
 
 ## Возможности для игроков
 
