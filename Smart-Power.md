@@ -188,5 +188,6 @@ Manufactory settings:
 
 SmartPower 1.18.0 targets Timberborn 1.1 and requires game version 1.1.0.0 or newer.
 
-The release package also keeps a Timberborn 1.0-compatible version: SmartPower 1.16.3 for game versions 1.0.12.7 -
-1.0.99.99. Behavior and UI can differ between the 1.0 and 1.1 branches.
+The release package also keeps a Timberborn 1.0-compatible version: SmartPower 1.16.4 for game versions 1.0.12.7 -
+1.0.99.99. This line includes the option to consume only 1 hp in manufactory power-saving mode. Behavior and UI can
+differ between the 1.0 and 1.1 branches.
