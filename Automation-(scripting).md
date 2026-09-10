@@ -132,8 +132,23 @@ The supported operators are:
 - `arg1 - arg2` — subtraction.
 - `arg1 * arg2` — multiplication.
 - `arg1 / arg2` — division.
+- `arg1 % arg2` - remainder after division.
 
 Operator precedence follows standard arithmetic rules. Parentheses are supported.
+
+`arg1 % arg2` returns the remainder after division. It supports fractional operands: `5.5 % 2` returns `1.5`.
+`%` has the same precedence as `*` and `/`; these operators are evaluated from left to right.
+A nonzero remainder has the sign of the left operand: `-5 % 3` returns `-2`, while `5 % -3` returns `2`.
+This differs from Python's modulo behavior for negative operands. Use a nonzero right operand.
+
+<details>
+<summary>Remainder examples</summary>
+
+- `21 % 5` returns `1`.
+- `21 % 5 * 3` returns `3`; `21 % (5 * 3)` returns `6`.
+- `Time.Day % 3 == 0` is true on days divisible by three and is re-evaluated when `Time.Day` changes.
+- In Lisp syntax, use `(mod arg1 arg2)`. For example, `(mod 550 200)` returns raw value `150`, equivalent to `5.5 % 2` returning `1.5` in Python syntax.
+</details>
 
 ## Mathematical functions
 
