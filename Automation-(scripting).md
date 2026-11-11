@@ -1,16 +1,17 @@
 _NOTE_. This document is updated occasionally as new features are introduced into the mod. However, the documentation is always a bit behind, and the newest features may not be captured yet.  
 To learn about the latest features, try applying all templates in the game and check the created rules via the Rules Editor dialog.
 
-This document was last updated for Advanced Automation [`4.11.0`](https://github.com/ihsoft/TimberbornMods/blob/main/Automation/CHANGELOG.md) (Timberborn 1.1) and [`4.0.11`](https://github.com/ihsoft/TimberbornMods/blob/update-1.0/Automation/CHANGELOG.md) (Timberborn 1.0) on `September 9th, 2026`.
+This document was last updated for Advanced Automation [`4.12.0`](https://github.com/ihsoft/TimberbornMods/blob/Automation_4.12.0/Automation/CHANGELOG.md) (Timberborn 1.1) and [`4.0.11`](https://github.com/ihsoft/TimberbornMods/blob/update-1.0/Automation/CHANGELOG.md) (Timberborn 1.0) on `November 10th, 2026`.
 
 ## Version compatibility
 
-* **Timberborn 1.1**: Advanced Automation `4.11.0` includes the current scripting and rule-constructor features,
+* **Timberborn 1.1**: Advanced Automation `4.12.0` includes the current scripting and rule-constructor features,
   including the `ThrottlingValve.*` actions.
 * **Timberborn 1.0**: Advanced Automation `4.0.11` backports the feature set from versions `4.8.0` through `4.10.0`
   and provides the `ThrottlingValve.*` actions through Timberborn 1.0's internal `Valve` component.
   The resource-priority actions, `FarmHouse.SetMode`, and per-resource readiness signals added in `4.11.0`
   are not included in this Timberborn 1.0 release.
+  The declarative mod integrations and built-in Moddable Weathers integration added in `4.12.0` are also not included.
 
 # Overview
 
@@ -21,7 +22,7 @@ The first kind is made for very specific purposes and should be considered "inte
 
 - **Signals**: These provide string or numeric values. They are primarily used in conditions but can also serve as parameters in actions. When a signal value changes, any associated rule is re-evaluated; if the condition is `true`, the action executes.
 - **Scope**: Signals can be **global** (e.g., weather changes), **bound to a specific building** (e.g., inventory levels), or limited to a **district** (e.g., population counts).
-- **Actions**: Actions are always bound to a specific building and execute only within that building. For example, a floodgate has a `SetHeight` action, which would not be applicable to a stockpile.
+- **Actions**: Rules belong to buildings. Most actions affect that building: for example, a floodgate has a `SetHeight` action, which would not be applicable to a stockpile. Mod integrations can also expose global actions that operate on a shared service rather than the rule's building.
 - **Execution**: Conditions are checked only when a referenced signal changes. They are not checked on a regular timed interval.
 - **Custom Signals**: Users can publish their own global signals, which support aggregation (min, max, sum, etc.) when multiple buildings emit the same signal name.
 
@@ -184,6 +185,11 @@ Normally, signals are only executed on the finished buildings (the construction 
 
 Global signals happen at the level of the whole settlement. They don't depend on a building or a district.
 
+With Moddable Weathers enabled, Advanced Automation 4.12.0 also provides `Mods.ModdableWeathers.Season`.
+It returns the current weather ID from that mod; the constructor lists the installed weather choices by their localized names.
+No separate integration mod is needed. This signal is independent of `Weather.Season`: existing rules using an extended
+`Weather.Season` are not migrated automatically. Select the new signal and the appropriate weather in those rules.
+
 | Signal name                  | Description                                                                                                                                                                                                     |
 |------------------------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `Debug.Ticker`               | Triggers on every game tick and returns a monotonically increasing numeric value. The game must be unpaused. A higher game speed results in a higher rate of signal triggering.                                 |
@@ -202,6 +208,23 @@ Global signals happen at the level of the whole settlement. They don't depend on
 - `Time.MinuteOfDay >= 360 and Time.MinuteOfDay < 720`. Triggers every 10 in-game minutes while the current time is between 06:00 and 12:00.
 - `Time.WorkingHours == 'OffHours'`. Triggers when working hours end or when the schedule changes while the settlement is already off hours.
 </details>
+
+#### Signals and actions from other mods
+
+Since 4.12.0, mods can expose signals and actions through declarative integration files. Their script names have the form
+`Mods.<ProviderId>.<SignalId>` or `Mods.<ProviderId>.<ActionId>(...)`. The rule editor shows the provider ID as their origin.
+They are distinct from user-defined `Signals.*`, which are published by `Signals.Set()`.
+
+Availability depends on the enabled mods and their integration configuration. A signal or action can be global or limited
+to buildings with the required component. Actions may have several arguments; the constructor provides a separate control
+for each argument. Script syntax remains the usual `Action(arg1, arg2, ...)`.
+
+For example, condition `Mods.ModdableWeathers.Season == Mods.ModdableWeathers.Season` with action
+`Debug.LogStr(Mods.ModdableWeathers.Season)` logs the current weather ID whenever this signal changes.
+To react to one particular weather, select it in the constructor instead of guessing its ID.
+
+Mod authors: see [Integrating other mods](Automation-(integrations)) for packaging, a real configuration example,
+and the signal notification contract.
 
 #### Custom signals concept
 
@@ -267,6 +290,13 @@ Per-resource readiness signals use a script-safe suffix derived from the good ID
 (`Plantable`). IDs containing only ASCII letters and digits, starting with a letter, stay unchanged. Other IDs are encoded
 by `SignalNameSegment.Encode`; for example, `Mod.Crop` becomes `ModX2ECrop`. Copy the generated signal name from a rule
 created in the constructor when unsure. Action string arguments use the original template name, not this encoded suffix.
+
+For example:
+
+- Good ID `Water`: `Collectable.Ready.Water > 0` checks for at least one ready object yielding water, on a building that can collect it. No name conversion is needed.
+- A mod-defined good with ID `Mod.Crop`: `Collectable.Ready.ModX2ECrop >= 5` checks for at least five ready objects yielding that good, on a building that supports it. This is an illustrative mod ID, not a stock game resource.
+
+Both examples count ready objects, not the number of goods those objects will yield.
 
 | Signal name                                                             | Description                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 |-------------------------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|

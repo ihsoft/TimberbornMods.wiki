@@ -4,6 +4,16 @@ This mod allows assigning a set of rules on the buildings and objects. The rules
 
 To keep the UI simple, a selection tool is implemented that applies a set of rules (a template) on the selected objects. It keeps UI simple, but limits the available options. However, you can adjust the templates or create your own variants via the `ToolSpecification` files.
 
+## Integration with other mods
+
+Advanced Automation 4.12.0 for Timberborn 1.1 lets mods expose signals and actions through `AutomationHooks*.json`
+configuration files. These appear in the rule constructor with their provider's origin, and actions can have multiple
+arguments. They can also be used directly in scripts as `Mods.<ProviderId>.*`.
+
+Moddable Weathers support is included: enable both mods to use `Mods.ModdableWeathers.Season`, without a separate
+integration mod. See the [scripting reference](Automation-(scripting)#signals-and-actions-from-other-mods) for using
+these capabilities, or [Integrating other mods](Automation-(integrations)) for adding them to a mod.
+
 ## Currently supported rules
 
 ### Dynamite drill down
