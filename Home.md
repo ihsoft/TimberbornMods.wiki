@@ -6,6 +6,7 @@ This repository contains several different mods. Some mods may have own Wiki pag
 
 * [Automation](./Automation)
 * [Automation (scripting)](./Automation-(scripting))
+* [Automation (integrations)](./Automation-(integrations))
 * [Map Browser](./Map-Browser)
 * [Smart Power](./Smart-Power)
 * [Timber Commons](./Timber-Commons)
